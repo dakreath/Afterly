@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gively
 
-## Getting Started
+When classes end and TAs, professors and tutors are no longer available, academic challenges don't stop. For some students, the toughest problems come late at night, with another problem set waiting the next day.
 
-First, run the development server:
+**Gively connects them with fellow students willing to help, so they can make progress before tomorrow brings another challenge.**
 
+📄 **[Read the design overview](docs/design-overview.md)**: how it works, system design, scaling and trade-offs.
+
+---
+
+## How it works
+1. **Ask:** a student searches for their course and describes what they're stuck on (under a minute).
+2. **Accept:** a peer who knows the course accepts the request.
+3. **Confirm:** the student confirms their helper.
+4. **Get help:** remotely through a guided in-app chat, or in person at an open campus library.
+
+Available every evening from 6 PM: in person while libraries are open, remotely until 3 AM.
+
+## Key features
+- **Real-time matching:** every available helper can see a request, with their own courses shown first and a "Knows this course" badge for the student; exactly one helper can claim it.
+- **Two ways to help:** a step-by-step remote chat (with photos of written work), or a meetup at a public library.
+- **Privacy first:** first name only by default, an anonymous option, and no contact details ever shared.
+- **Safety built in:** the student confirms their helper, meetups are in public spaces only, and report and block are always available.
+- **Recognition for helpers:** a private "hours helped" record and thank-you notes.
+
+## Engineering highlights
+- **Concurrency-safe matching:** atomic, first-come-first-served acceptance, so simultaneous accepts never double-assign a request.
+- **Time-based rules:** request expiry and confirmation windows enforced by a scheduled job, in Montréal time.
+- **Server-side authorization and privacy:** every rule is enforced by the API, never only in the browser.
+- **Designed to scale:** a stateless API, a clear upgrade path from polling to real-time updates, and a catalogue that opens new courses without a redeploy.
+
+## Tech stack
+| Layer | Tools |
+|---|---|
+| Frontend | Next.js · TypeScript · Tailwind CSS · shadcn/ui · React Hook Form + Zod · TanStack Query |
+| Backend | Python · FastAPI · PostgreSQL (Supabase) · SQLAlchemy |
+| Testing | Vitest · pytest · Playwright |
+| Hosting | Vercel · Render · Supabase |
+
+## Status
+🚧 In development: design complete, build in progress, for a pilot at McGill.
+
+## Documentation
+| Document | What's inside |
+|---|---|
+| [Design Overview](docs/design-overview.md) | Problem, how it works, system design, concurrency-safe matching, metrics, scaling and trade-offs |
+
+## Run locally
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Open http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<sub>Gively is an independent student project and is not affiliated with or endorsed by McGill University.</sub>

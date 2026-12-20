@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private working docs (kept local, not committed)
+/docs/planning-notes.md
+/docs/progress-log.md
+/docs/mvp-design-doc.md
+
+# local tool folders (kept local, not committed)
+/.claude/
+/.github/
+
+# AI agent rules (kept local, not committed)
+/AGENTS.md
