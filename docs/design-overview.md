@@ -1,6 +1,6 @@
-# Gively: Design Overview
+# Openhour: Design Overview
 
-A condensed version of the Gively MVP design document: the problem, how the product works, and the key engineering decisions.
+A short overview of Openhour: the problem, how the product works, and where it stands.
 
 **Author:** Dak Ngueny
 
@@ -10,133 +10,91 @@ A condensed version of the Gively MVP design document: the problem, how the prod
 
 When classes end and TAs, professors and tutors are no longer available, academic challenges don't stop. For some students, the toughest problems come late at night, with another problem set waiting the next day.
 
-**Gively connects them with fellow students willing to help, so they can make progress before tomorrow brings another challenge.**
+**Openhour connects them with fellow students willing to help, so they can make progress before tomorrow brings another challenge.**
 
-Gively is a real-time, peer-to-peer academic support platform for McGill University students. During evening hours, a student blocked on coursework posts a help request in under a minute. An available peer accepts it, the student confirms them, and the two work through the problem remotely in a guided in-app chat or in person at an open campus library.
+Openhour is a peer course-help app for McGill students, built for the hours when other help is closed. A student who is stuck asks a course question in seconds. Every signed-in student can see it and reply in its public thread. If the texts are not enough, the asker continues privately with a helper in a chat linked to the question.
 
-The product principle is **automate the coordination, not the human help**: Gively removes the cost of finding an available, qualified peer, and leaves the teaching itself to people.
+The product principle is **automate the coordination, not the human help**: Openhour removes the cost of finding an available peer, and leaves the teaching itself to people.
 
-The MVP targets a controlled pilot: 10–30 students across 3–5 high-enrolment courses.
+**Status:** a front-end prototype with sample data. There is no backend yet.
 
 ---
 
 ## 2. Problem
 
-Students regularly hit academic blockers in the evening and before deadlines. At those times TAs and instructors are unavailable, friends have left, and AI tools often fail on non-trivial problems. Meanwhile, capable upper-year and graduate students are often studying in the same building. There is no reliable way to discover **who is available, now, for this course**.
+Students regularly hit academic blockers in the evening and before deadlines. At those times TAs and instructors are unavailable, friends have left, and AI tools often fail on non-trivial problems. Meanwhile, capable classmates are often studying at the same hour. There is no reliable way to find **who can help, now, with this course**.
 
-| Alternative | Gap Gively addresses |
+| Alternative | Gap Openhour addresses |
 |---|---|
-| Course Discord servers, Reddit | Public and asynchronous; nobody commits to helping |
+| Course Discord servers, Reddit | Scattered and noisy; no easy way to move from an answer to one-on-one help |
 | Office hours and tutoring | Scheduled in advance; closed in the evening |
 | Chegg, Course Hero, AI assistants | Answers rather than understanding; unreliable on harder problems |
 | Friends | Depends on a friend knowing the course and being free |
 
-**Differentiation:** a specific helper **commits** to a specific student in real time, privately, and optionally in person nearby.
+**Differentiation:** quick public answers when they're enough, and a one-step path to a private chat when they're not, all in one space built only for course help.
 
 ---
 
 ## 3. Goals and non-goals
 
 **Goals**
-1. A student can submit a help request in **under 60 seconds**.
-2. Requests are accepted quickly (target: median **≤ 15 minutes**).
-3. Exactly **one** helper is assigned to each request, even under concurrent acceptance.
-4. Privacy by default: first name only (or anonymous), and no contact details ever exposed.
+1. A first-time student finds how to ask or answer **within one minute**.
+2. Questions get help quickly (target: median time to first reply **≤ 15 minutes**).
+3. Private chats are visible only to their two students.
+4. Privacy by default: each student chooses how classmates see their name (full name, first name, nickname or anonymous), and contact details are never shown.
 
-**Non-goals for the MVP:** video calls, gamification, discussion boards, AI tutoring or matching, email/push notifications, scheduled sessions, payments.
+**Non-goals for now:** a general messaging or social app, video calls, gamification, AI tutoring or matching, email or push notifications, scheduled sessions, payments, multiple campuses.
 
 ---
 
 ## 4. How it works
 
-**Request → Accept → Confirm → Session → Complete**
+**Ask → Public replies → Private chat → Resolved**
 
-1. **Request:** the student finds their course by search, describes the problem and what they tried, and picks *Remote* or *In person*.
-2. **Accept:** the first available helper to accept claims the request and sets a **response window** (5–30 minutes, or Flexible).
-3. **Confirm:** the student confirms or rejects the helper. A "Knows this course" badge shows if the helper declared the course.
-4. **Session:** *Remote* is a guided "Let's chat" session with photos of written work. *In person* is a meetup at an open library, with the chat used only to coordinate.
-5. **Complete:** the helper marks the session complete; the student can send a thank-you note.
-
-### Request lifecycle
-
-```
-OPEN ──accept──▶ PENDING_CONFIRM ──confirm──▶ MATCHED ──complete──▶ COMPLETED
-  ▲                    │
-  └── reject / timeout ┘
-OPEN ──no acceptance within 2 h──▶ EXPIRED
-Any non-terminal state ──cancel──▶ CANCELLED
-```
-
-Only these transitions are allowed, and the server enforces them.
+1. **Ask:** one compact box: the question, the course (required, searchable by name or code), an optional image, then Post.
+2. **Reply:** every request has its own thread. Any signed-in student can reply publicly, answer a specific reply (nested, like a discussion board), react, and attach an image or code.
+3. **Continue privately:** under a helpful reply, the asker opens a private chat with that helper, linked to the request. Chats support text, images, voice notes (up to 60 seconds) and reactions. A student who needs a longer walkthrough asks for one in the chat.
+4. **Resolved:** the asker marks the request resolved.
 
 ### Key rules
-- **Hours (Montréal time):** opens at 6 PM daily; in person until the last library closes, remote until 3 AM.
-- **Visibility:** every available helper can see open requests; their declared courses are shown first, and they are only notified about those.
-- **Capacity:** each helper sets a limit of 1–3 students at once; no queue.
-- **One open request per student;** unaccepted requests expire after 2 hours.
-- **Safety:** public library meetups only; report and block on every session; a one-time academic integrity agreement.
-- **Profile:** name display (Full / First (default) / Anonymous), level (U0–U4+ or Graduate student), and role (Helper / Seeking help / Both). Gender is never collected.
+- **Every request has a course,** and course tags help students find relevant requests.
+- **Only the asker starts a private chat,** one per request, choosing the helper from a public reply. Helpers cannot start one.
+- **Notifications stay in the app:** an unread count for public replies and private messages, each linking to the right thread or chat.
+- **Contributions are private:** each student sees only their own count of help given, never anyone else's.
 
 ---
 
 ## 5. User experience
 
-- **Main screens:** Home (dashboard), Request help, Help feed, Chat, Alerts, Profile, plus a short landing page and a simple admin page.
-- **Layout:** one content column on every screen size, with a two-pane chat on desktop for helpers juggling several sessions.
-- **Visual design:** dark by default ("Forest Slate Mint" palette), Inter typeface, WCAG AA contrast and full keyboard navigation.
+- **Screens:** Requests (where students land), Ask, a request thread, Students, Chats, Notifications, Contributions, Profile and Feedback, plus Join and Sign in.
+- **Students:** classmates who offered to help list their courses on Profile and appear on Students (never when anonymous). "Ask for help" opens Ask with that course chosen, so questions stay public.
+- **Simple on purpose:** few screens and few choices, so a stuck student loses no time. Labels and instructions are brief.
+- **Layout:** a side menu on desktop; on phones, a top bar and a five-item bottom bar. On desktop, My chats shows the chat list beside the open chat, like a messaging app. Every page fits phones down to 320px wide.
+- **Visual design:** dark theme with mint accents, Plus Jakarta Sans headings and Inter text. One shared set of buttons, fields, cards and text sizes on every screen.
+- **Neutral wording:** inside the app, Openhour says "students" and "Peer course help" and never names McGill, so it does not suggest an official tie to the university.
 
 ---
 
-## 6. System design
+## 6. Prototype architecture
 
-```
-┌──────────────────────┐      HTTPS/JSON      ┌──────────────────────┐
-│  Next.js web client  │ ───────────────────▶ │  FastAPI service     │
-│  (Vercel)            │ ◀─────────────────── │  (Render)            │
-└──────────────────────┘                      └──────────┬───────────┘
-                                                         │
-                                   ┌─────────────────────┴──────────────────┐
-                                   ▼                                        ▼
-                         ┌──────────────────┐                    ┌──────────────────┐
-                         │ PostgreSQL       │                    │ Object storage   │
-                         │ (Supabase)       │                    │ (private images) │
-                         └──────────────────┘                    └──────────────────┘
-```
+- **Front end only:** Next.js (App Router), React, TypeScript, Tailwind CSS and shadcn components, with lucide icons. Built-in browser features cover sounds, voice recording, images and time zones, so no extra packages are needed.
+- **Organized by feature:** requests, threads, chats and notifications, with shared types and data access kept apart from the screens.
+- **Sample data behind one boundary:** students, courses, requests, replies, chats and notifications come from a sample-data file through a single data provider, so a real API can replace it later without rewriting screens.
+- **Ready to grow:** courses are stored as data, and lists are designed for pagination.
 
-- The **client** only renders and validates input. **Every authorization and business rule is enforced by the API.**
-- The **API is stateless**, so it can scale horizontally.
-- **Updates use polling** in the MVP (chat every 3–5 s), with a defined path to WebSockets.
-
-| Layer | Choice | Why |
-|---|---|---|
-| Frontend | Next.js, TypeScript, Tailwind CSS, shadcn/ui | Typed, fast to build, accessible components |
-| Forms and data | React Hook Form + Zod, TanStack Query | Shared validation schemas; caching and polling |
-| API | Python, FastAPI, Pydantic | Typed models and automatic OpenAPI docs |
-| Database | PostgreSQL (Supabase), SQLAlchemy, Alembic | Transactions for safe matching; versioned migrations |
-| Testing | Vitest, pytest, Playwright | Unit, API and end-to-end coverage |
-
-### Concurrency-safe matching
-Acceptance runs as one database transaction:
-1. A conditional update moves the request from `OPEN` to `PENDING_CONFIRM` **only if it is still `OPEN`** (compare-and-set). If no row changes, someone else won, and the API returns `409 Conflict`.
-2. The helper's availability row is locked and checked against their capacity.
-3. The match is inserted; a partial unique index blocks duplicates as a second safeguard.
-
-Confirm, reject, complete and cancel follow the same pattern, so repeated or out-of-order calls never produce an invalid state.
-
-### Scheduled work
-A job runs every minute to expire old requests and release unanswered claims. Reads also check these deadlines, so the UI stays correct between runs.
+### Demo-only behavior
+- Join and Sign in use sample accounts; no real accounts are created.
+- Changes live in the browser and reset on refresh; students do not see each other's posts.
+- A sample classmate answers automatically a few seconds after you post or message, so notifications can be tried.
+- Feedback is not sent anywhere, and the page says so.
 
 ---
 
-## 7. Privacy, security and testing
+## 7. Next steps
 
-| Area | Approach |
-|---|---|
-| Authentication | HTTP-only, secure session cookie; hashed passwords |
-| Privacy | Names resolved server-side per user setting; emails never returned to other users; images served by short-lived signed URLs |
-| Compliance | Designed in line with Québec's Law 25: minimal data, a clear privacy notice, account and data deletion |
-| Abuse prevention | Rate limits on requests, messages and the contact form |
-| Testing | **20 concurrent accepts on one request → exactly one succeeds**; authorization tested on every endpoint; full user journeys tested on mobile and desktop |
+1. Review the core flows on phone and desktop sizes.
+2. Build the backend once it is approved: a Python FastAPI service with a PostgreSQL database, for real accounts, saved data, and real-time chat and notifications.
+3. Later: a landing page and FAQ (including how to ask for a longer walkthrough), and French and English.
 
 ---
 
@@ -144,36 +102,23 @@ A job runs every minute to expire old requests and release unanswered claims. Re
 
 | Metric | Target |
 |---|---|
-| Match rate (requests matched) | ≥ 50% |
-| Median time to accept | ≤ 15 min |
-| Completion rate (matched sessions completed) | ≥ 70% |
-| Post-session rating | ≥ 4.0 / 5 |
-| Duplicate assignments or privacy exposures | 0 |
+| Requests with a reply from someone else | ≥ 70% |
+| Median time to first reply | ≤ 15 min |
+| Requests marked resolved | ≥ 50% |
+| Chat privacy leaks or identity exposures | 0 |
 
 ---
 
-## 9. Scaling path
-
-| Area | MVP | Growth path |
-|---|---|---|
-| Courses | 3–5 pilot courses | Open more through the catalogue, no redeploy |
-| Real-time updates | Polling | WebSockets |
-| API | Single instance | Horizontal scaling behind a load balancer |
-| Background jobs | In-process scheduler | Dedicated worker and queue |
-| Identity | Seeded pilot accounts | McGill email verification |
-
----
-
-## 10. Key trade-offs
+## 9. Key trade-offs
 
 | Decision | Chosen | Over | Why |
 |---|---|---|---|
-| Matching | Helper accepts, student confirms | One-click lock | The student keeps control over who helps them |
-| Availability | Instant help in the evening | Booked time slots | Matches the "stuck right now" use case |
-| Pilot scope | 3–5 courses | Every course | Concentrates helpers to solve the cold-start problem |
-| Remote help | In-app text chat with photos | Video calls | Keeps sessions inside privacy and safety controls |
-| Real-time | Polling | WebSockets | Simpler and enough at pilot scale |
+| Getting help | Public thread, then a private chat | Private one-to-one matching | Quick answers reach everyone; the asker still chooses who to continue with |
+| Who starts a chat | Only the asker | Anyone | Keeps the asker in control and avoids unwanted messages |
+| Availability | Instant help, any time | Booked time slots | Matches the "stuck right now" use case |
+| Longer help | Asked for in the chat | A walkthrough booking form | Fewer screens and choices |
+| Remote help | Text, images and voice notes | Video calls | Keeps help inside the app's privacy controls |
 
 ---
 
-<sub>Gively is an independent student project and is not affiliated with or endorsed by McGill University.</sub>
+<sub>Openhour is an independent student project and is not affiliated with or endorsed by McGill University.</sub>

@@ -1,49 +1,3270 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+	color-scheme: dark;
+	--canvas: #0c1211;
+	--sidebar: #101916;
+	--surface: #131e1a;
+	--surface-raised: #192722;
+	--surface-soft: #1d3028;
+	--line: rgba(165, 211, 190, 0.13);
+	--line-strong: rgba(165, 211, 190, 0.24);
+	/* One soft focus look for every field: a faint mint edge and a gentle halo. */
+	--focus-line: rgba(139, 224, 191, 0.3);
+	--focus-glow: 0 0 0 3px rgba(139, 224, 191, 0.05);
+	--text: #edf5f0;
+	--muted: #9aaea4;
+	--mint: #8be0bf;
+	--mint-strong: #65cfaa;
+	--forest: #174f3b;
+	--forest-dark: #102b21;
+	--amber: #e8b660;
+	--coral: #e98b7d;
+	--font-ui: var(--font-body), "Avenir Next", sans-serif;
+	--font-heading: var(--font-display), "Avenir Next", sans-serif;
+	--background: #0c1211;
+	--foreground: #edf5f0;
+	--card: #131e1a;
+	--card-foreground: #edf5f0;
+	--popover: #131e1a;
+	--popover-foreground: #edf5f0;
+	--primary: #8be0bf;
+	--primary-foreground: #092219;
+	--secondary: #192722;
+	--secondary-foreground: #dce8e1;
+	--muted-foreground: #9aaea4;
+	--accent: #1d3028;
+	--accent-foreground: #edf5f0;
+	--destructive: #e98b7d;
+	--border: rgba(165, 211, 190, 0.2);
+	--input: rgba(165, 211, 190, 0.24);
+	--ring: #8be0bf;
+	--chart-1: #8be0bf;
+	--chart-2: #65cfaa;
+	--chart-3: #174f3b;
+	--chart-4: #e8b660;
+	--chart-5: #e98b7d;
+	--radius: 0.625rem;
+	--sidebar-foreground: #edf5f0;
+	--sidebar-primary: #8be0bf;
+	--sidebar-primary-foreground: #092219;
+	--sidebar-accent: #192722;
+	--sidebar-accent-foreground: #edf5f0;
+	--sidebar-border: rgba(165, 211, 190, 0.13);
+	--sidebar-ring: #8be0bf;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
+* {
+	box-sizing: border-box;
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+	min-height: 100%;
+	margin: 0;
+}
+
+/* Smooth, steady scrolling: glide to links and jumps, and keep the scrollbar's space reserved
+   so the layout never shifts sideways between short and long pages. */
+html {
+	scroll-behavior: smooth;
+	scrollbar-gutter: stable;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+	background:
+		radial-gradient(65rem 34rem at 10% -18%, rgba(30, 95, 67, 0.18), transparent 64%),
+		var(--canvas);
+	color: var(--text);
+	font-family: var(--font-ui);
+	font-size: 15px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+button,
+a,
+select {
+	-webkit-tap-highlight-color: transparent;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+	color: inherit;
+	text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+button {
+	color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var(--mint);
+	outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-heading);
+	letter-spacing: 0;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.app-frame {
+	display: flex;
+	min-height: 100dvh;
+}
+
+/* A little room to move: every page is slightly taller than the screen, so it always scrolls a
+   touch (like Ed Discussion). An open chat stays fixed so its message box does not shift. */
+.app-frame:not(:has(.conversation-panel)) {
+	min-height: calc(100dvh + 40px);
+}
+
+.sidebar {
+	position: sticky;
+	top: 0;
+	display: flex;
+	width: 246px;
+	height: 100dvh;
+	flex: 0 0 246px;
+	flex-direction: column;
+	padding: 24px 16px 18px;
+	border-right: 1px solid var(--line);
+	background: rgba(15, 23, 20, 0.92);
+}
+
+.brand-lockup,
+.auth-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	width: fit-content;
+}
+
+.brand-mark {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	place-items: center;
+	border: 1px solid rgba(139, 224, 191, 0.25);
+	border-radius: 11px;
+	background: linear-gradient(145deg, #163d30, #10241d);
+	color: var(--mint);
+	font-family: var(--font-heading);
+	font-size: 17px;
+	font-weight: 800;
+}
+
+.brand-name,
+.auth-brand > span:last-child {
+	font-family: var(--font-heading);
+	font-size: 20px;
+	font-weight: 750;
+}
+
+.side-nav {
+	display: grid;
+	gap: 8px;
+	margin-top: 32px;
+}
+
+.nav-link {
+	display: flex;
+	min-height: 44px;
+	align-items: center;
+	gap: 12px;
+	padding: 0 12px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	color: #b6c4bd;
+	font-size: 13px;
+	transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.nav-link:hover {
+	background: rgba(255, 255, 255, 0.035);
+	color: var(--text);
+}
+
+.nav-link.is-active {
+	border-color: rgba(139, 224, 191, 0.13);
+	background: rgba(69, 136, 104, 0.17);
+	color: var(--mint);
+}
+
+.nav-count,
+.unread-pill {
+	display: inline-flex;
+	min-width: 20px;
+	height: 20px;
+	align-items: center;
+	justify-content: center;
+	margin-left: auto;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: rgba(139, 224, 191, 0.16);
+	color: var(--mint);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.sidebar-feedback {
+	margin-top: auto;
+	margin-bottom: 10px;
+}
+
+.sidebar-feedback + .sidebar-bottom {
+	margin-top: 0;
+}
+
+.sidebar-bottom {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: auto;
+	padding: 12px 0 2px;
+	border-top: 1px solid var(--line);
+}
+
+.avatar {
+	display: inline-grid;
+	width: 38px;
+	height: 38px;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 1px solid hsl(var(--avatar-hue, 157) 55% 70% / 0.24);
+	border-radius: 50%;
+	background: linear-gradient(145deg, hsl(var(--avatar-hue, 157) 36% var(--avatar-fill, 22%)), hsl(var(--avatar-hue, 157) 30% 15%));
+	color: hsl(var(--avatar-hue, 157) 70% 88%);
+	font-family: var(--font-display);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+/* Anonymous: a neutral grey "?", no color tied to a name. */
+.avatar-anonymous {
+	border-color: rgba(255, 255, 255, 0.14);
+	background: linear-gradient(145deg, #2a312e, #1c2220);
+	color: #a3aca8;
+}
+
+/* A photo fills the circle, cropped to fit. */
+.avatar-photo {
+	overflow: hidden;
+	border-color: rgba(255, 255, 255, 0.12);
+	background: var(--surface-raised);
+}
+
+.avatar-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.avatar-large {
+	width: 64px;
+	height: 64px;
+	font-size: 24px;
+}
+
+.avatar-small {
+	width: 29px;
+	height: 29px;
+	font-size: 11px;
+}
+
+.avatar-tiny {
+	width: 25px;
+	height: 25px;
+	font-size: 10px;
+}
+
+.sidebar-user {
+	display: grid;
+	min-width: 0;
+	gap: 1px;
+	font-size: 11px;
+}
+
+.sidebar-user strong {
+	overflow: hidden;
+	color: var(--text);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sidebar-user span {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.text-link:hover {
+	color: var(--mint);
+}
+
+.app-main {
+	min-width: 0;
+	flex: 1;
+}
+
+.topbar {
+	position: sticky;
+	z-index: 4;
+	top: 0;
+	display: flex;
+	height: 58px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 36px;
+	border-bottom: 1px solid var(--line);
+	background: rgba(12, 18, 17, 0.86);
+	backdrop-filter: blur(16px);
+}
+
+/* Breadcrumb: "Peer course help / Students". A long page name shortens with "…" on small phones. */
+.topbar-context {
+	display: flex;
+	min-width: 0;
+	align-items: center;
+	gap: 9px;
+	color: var(--muted);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.topbar-page {
+	overflow: hidden;
+	color: var(--text);
+	text-overflow: ellipsis;
+}
+
+.context-dot,
+.unread-dot,
+.mobile-count-dot {
+	display: block;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--mint);
+	box-shadow: 0 0 12px rgba(139, 224, 191, 0.45);
+}
+
+.topbar-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Phones only; desktop reaches these from the sidebar. */
+.topbar-profile,
+.topbar-actions .topbar-feedback {
+	display: none;
+}
+
+.topbar-feedback[aria-current="page"] {
+	color: var(--mint);
+}
+
+.sidebar-profile {
+	display: flex;
+	min-width: 0;
+	flex: 1;
+	align-items: center;
+	gap: 10px;
+	padding: 8px;
+	border-radius: 10px;
+}
+
+/* The subtitle stays on one line beside the avatar. */
+.sidebar-user span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Switch account: a small icon button, same as the top-bar icons. */
+.sidebar-switch {
+	display: grid;
+	width: 32px;
+	height: 32px;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 8px;
+	color: var(--muted);
+	transition: background 140ms ease, color 140ms ease;
+}
+
+.sidebar-switch:hover {
+	background: rgba(139, 224, 191, 0.08);
+	color: var(--mint);
+}
+
+.sidebar-profile:hover {
+	background: rgba(139, 224, 191, 0.05);
+}
+
+.sidebar-profile:hover .sidebar-user strong {
+	color: var(--mint);
+}
+
+.topbar-notifications {
+	position: relative;
+	display: grid;
+	width: 32px;
+	height: 32px;
+	place-items: center;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	color: var(--muted);
+}
+
+.topbar-notifications:hover {
+	border-color: var(--line);
+	color: var(--mint);
+}
+
+.page-content {
+	width: min(100%, 1120px);
+	margin: 0 auto;
+	padding: 44px 44px 64px;
+}
+
+.screen-stack {
+	display: grid;
+	gap: 28px;
+}
+
+/* Students: one row per classmate who offered to help. The whole row is a link: the name with
+   their courses on one line under it, and a chevron that turns mint on hover. */
+/* A little air between classmates. */
+.student-list {
+	gap: 8px;
+}
+
+/* The divider sits in the middle of that gap. */
+.student-list .surface-row:not(:last-child)::after {
+	bottom: -4px;
+}
+
+.surface-row.student-row {
+	align-items: center;
+}
+
+.student-row-main {
+	display: grid;
+	min-width: 0;
+	flex: 1;
+	gap: 4px;
+	font-size: 14px;
+}
+
+.student-row-chevron {
+	flex: none;
+	color: var(--muted);
+	transition: color 160ms ease, transform 160ms ease;
+}
+
+.student-row:hover .student-row-chevron {
+	color: var(--mint);
+	transform: translateX(2px);
+}
+
+/* Notifications and Students keep a narrower feed, so each row's details sit close together. */
+.narrow-feed {
+	width: min(100%, 896px);
+	margin: 0 auto;
+}
+
+.notifications-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.narrow-screen {
+	width: min(100%, 720px);
+	margin: 0 auto;
+}
+
+.page-heading {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 22px;
+	padding-bottom: 26px;
+	border-bottom: 1px solid var(--line);
+}
+
+.compact-heading {
+	align-items: flex-start;
+}
+
+.eyebrow {
+	margin-bottom: 6px;
+	color: var(--mint);
+	font-size: 10px;
+	font-weight: 750;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.page-heading h1,
+.auth-panel h1 {
+	font-size: 29px;
+	font-weight: 750;
+	line-height: 1.2;
+}
+
+.page-subtitle {
+	margin-top: 8px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+/* Every button is 32px tall, the same as the send (enter) buttons. */
+.button {
+	display: inline-flex;
+	min-height: 32px;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 0 12px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 700;
+	transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.button:hover:not(:disabled) {
+	transform: translateY(-1px);
+}
+
+.button:disabled {
+	cursor: not-allowed;
+	opacity: 0.46;
+}
+
+.button-primary {
+	background: var(--mint);
+	color: #092219;
+}
+
+.button-primary:hover:not(:disabled) {
+	background: #a4efd2;
+}
+
+.button-secondary {
+	border-color: var(--line-strong);
+	background: rgba(139, 224, 191, 0.07);
+	color: var(--mint);
+}
+
+.button-secondary:hover:not(:disabled) {
+	border-color: rgba(139, 224, 191, 0.42);
+	background: rgba(139, 224, 191, 0.12);
+}
+
+.button-quiet {
+	min-height: 32px;
+	padding: 0 10px;
+	background: transparent;
+	color: var(--muted);
+}
+
+.button-quiet:hover:not(:disabled) {
+	background: rgba(255, 255, 255, 0.04);
+	color: var(--text);
+}
+
+/* Small square icon button with the app's 8px corners: every send arrow uses it. */
+.button-icon {
+	width: 32px;
+	height: 32px;
+	min-height: 32px;
+	flex: 0 0 auto;
+	padding: 0;
+	border-radius: 8px;
+}
+
+.button-compact {
+	min-height: 32px;
+	padding: 0 11px;
+	font-size: 11px;
+}
+
+.feed-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.search-field {
+	display: flex;
+	height: 41px;
+	align-items: center;
+	gap: 9px;
+	padding: 0 12px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: rgba(19, 30, 26, 0.8);
+	color: var(--muted);
+}
+
+.search-field {
+	min-width: 180px;
+	flex: 1;
+}
+
+.search-field input {
+	width: 100%;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--text);
+	font-size: 12px;
+}
+
+.search-field input::placeholder,
+textarea::placeholder,
+input::placeholder {
+	color: #71847a;
+}
+
+.form-control option {
+	background: #15211c;
+	color: var(--text);
+}
+
+.segmented-control {
+	display: flex;
+	height: 41px;
+	gap: 2px;
+	padding: 3px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: rgba(19, 30, 26, 0.8);
+}
+
+.segment {
+	padding: 0 10px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+	font-size: 11px;
+}
+
+.segment.is-selected {
+	background: #263a30;
+	color: var(--mint);
+}
+
+.feed-stack {
+	display: grid;
+	gap: 14px;
+}
+
+.feed-summary {
+	display: flex;
+	justify-content: space-between;
+	padding: 4px 2px 0;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.feed-summary span:first-child {
+	color: #d2e1d8;
+	font-weight: 650;
+}
+
+.feed-summary a {
+	color: var(--mint);
+}
+
+/* WhatsApp-style rows: profile and message on the page surface, no boxes. */
+.surface-list {
+	display: grid;
+}
+
+.surface-row {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	padding: 14px 12px;
+	border-radius: 14px;
+	animation: row-in 380ms ease both;
+	animation-delay: calc(var(--i, 0) * 60ms);
+	transition: background 160ms ease;
+}
+
+.surface-row:hover {
+	background: rgba(139, 224, 191, 0.05);
+}
+
+/* Divider starts after the avatar. */
+.surface-row:not(:last-child)::after {
+	position: absolute;
+	right: 12px;
+	bottom: 0;
+	left: 74px;
+	border-bottom: 1px solid var(--line);
+	content: "";
+}
+
+.surface-row .avatar {
+	width: 48px;
+	height: 48px;
+	font-size: 17px;
+}
+
+.surface-row-copy {
+	display: grid;
+	min-width: 0;
+	grid-template-columns: minmax(0, 1fr);
+	flex: 1;
+	gap: 4px;
+	padding-top: 2px;
+}
+
+.surface-row-top,
+.surface-row-bottom {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.surface-row-top strong {
+	overflow: hidden;
+	font-size: 15px;
+	font-weight: 650;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.surface-row-top time {
+	flex: 0 0 auto;
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.surface-row-when {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Unread rows carry a faint mint tint until they are opened. */
+.surface-row.is-unread:not(:hover) {
+	background: rgba(139, 224, 191, 0.03);
+}
+
+.is-unread .surface-row-top time {
+	color: var(--mint);
+	font-weight: 650;
+}
+
+.surface-row-message {
+	overflow: hidden;
+	color: #c5d1ca;
+	font-size: 14px;
+	line-height: 1.45;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* A request's question may take two lines. */
+.surface-row-message.is-question {
+	display: -webkit-box;
+	white-space: normal;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.surface-row-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	color: var(--muted);
+	font-size: 11px;
+}
+
+/* A long title in the meta line shortens with "…" instead of wrapping. */
+.surface-meta-title {
+	min-width: 0;
+	flex: 1 1 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.surface-course {
+	color: var(--mint);
+	font-weight: 650;
+}
+
+@keyframes row-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Contributions: one calm card with the total and a short encouragement. */
+.contribution-card {
+	display: grid;
+	max-width: 42rem;
+	justify-items: start;
+	gap: 8px;
+	padding: 20px 22px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: rgba(17, 26, 23, 0.76);
+}
+
+.contribution-card-label {
+	color: var(--mint);
+	font-size: 10px;
+	font-weight: 750;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.contribution-total {
+	background: linear-gradient(180deg, #b9f3dc, var(--mint-strong));
+	background-clip: text;
+	color: transparent;
+	font-family: var(--font-heading);
+	font-size: var(--size, 72px);
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1;
+	/* A fixed slot at the largest size, so the card never grows or shrinks while counting. */
+	display: flex;
+	align-items: center;
+	min-height: 72px;
+	transition: font-size 200ms ease;
+}
+
+.contribution-card-encouragement {
+	color: var(--mint);
+	font-size: 13px;
+}
+
+.request-labels {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	flex-wrap: wrap;
+}
+
+.course-tag,
+.status-label {
+	display: inline-flex;
+	min-height: 23px;
+	align-items: center;
+	padding: 0 8px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	font-size: 10px;
+	font-weight: 650;
+}
+
+.course-tag {
+	border-color: rgba(139, 224, 191, 0.2);
+	background: rgba(139, 224, 191, 0.08);
+	color: var(--mint);
+}
+
+.status-label {
+	color: #c1d0c8;
+}
+
+.status-label.is-resolved {
+	border-color: rgba(139, 224, 191, 0.16);
+	color: #a5c9b8;
+}
+
+.meta-divider {
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: #61766a;
+}
+
+.empty-state {
+	display: grid;
+	justify-items: center;
+	gap: 9px;
+	padding: 64px 20px;
+	text-align: center;
+}
+
+.empty-icon {
+	display: grid;
+	width: 42px;
+	height: 42px;
+	place-items: center;
+	margin-bottom: 3px;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	background: var(--surface);
+	color: var(--mint);
+}
+
+.empty-state h2,
+.empty-state h1 {
+	font-size: 17px;
+}
+
+.empty-state p {
+	max-width: 360px;
+	color: var(--muted);
+	font-size: 14px;
+	line-height: 1.45;
+	text-wrap: balance;
+}
+
+.text-link {
+	margin-top: 4px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--mint);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 650;
+	cursor: pointer;
+}
+
+.back-link {
+	display: inline-flex;
+	width: fit-content;
+	align-items: center;
+	gap: 7px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.back-link:hover {
+	color: var(--mint);
+}
+
+.form-panel,
+.thread-panel,
+.conversation-panel {
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: rgba(17, 26, 23, 0.76);
+}
+
+.form-panel {
+	display: grid;
+	gap: 10px;
+	padding: 8px 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+
+/* Profile: one card with a live preview of how classmates see your name. */
+.profile-card {
+	display: grid;
+	gap: 8px;
+	padding: 18px 20px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: rgba(17, 26, 23, 0.76);
+}
+
+.profile-preview {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--line);
+}
+
+.profile-preview > span {
+	display: grid;
+	gap: 2px;
+}
+
+.profile-preview strong {
+	font-size: 16px;
+}
+
+.profile-photo-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.profile-photo-note {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.profile-preview-label {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.profile-choices {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	margin: 6px 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.profile-choices legend {
+	margin-bottom: 8px;
+}
+
+.profile-choice {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: 2px 8px;
+	padding: 10px 12px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	color: var(--text);
+	font-size: 13px;
+	cursor: pointer;
+	transition: border-color 140ms ease, background 140ms ease;
+}
+
+.profile-choice:hover {
+	border-color: var(--line-strong);
+}
+
+.profile-choice.is-selected {
+	border-color: rgba(139, 224, 191, 0.45);
+	background: rgba(139, 224, 191, 0.06);
+}
+
+.profile-choice.is-unavailable {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.profile-choice input {
+	accent-color: var(--mint);
+}
+
+.profile-choice-example {
+	grid-column: 2;
+	overflow: hidden;
+	color: var(--muted);
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.profile-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 10px;
+}
+
+.profile-actions .composer-hint {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: var(--mint);
+	font-size: 12px;
+}
+
+@media (max-width: 560px) {
+	.profile-choices {
+		grid-template-columns: 1fr;
+	}
+}
+
+.form-label {
+	margin-top: 6px;
+	color: #d8e6de;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.form-control {
+	width: 100%;
+	min-height: 43px;
+	padding: 10px 2px;
+	border: 0;
+	border-bottom: 1px solid var(--line-strong);
+	border-radius: 0;
+	background: transparent;
+	color: var(--text);
+	font-size: 12px;
+}
+
+.form-control:focus {
+	border-color: var(--focus-line);
+}
+
+.search-field,
+.course-picker {
+	transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.search-field:focus-within,
+.course-picker:focus-within {
+	border-color: var(--focus-line);
+	box-shadow: var(--focus-glow);
+}
+
+.ask-composer {
+	display: grid;
+	grid-template-rows: 1fr auto;
+	gap: 10px;
+	padding: 14px 16px;
+	border: 1px solid rgba(165, 211, 190, 0.16);
+	border-radius: 18px;
+	background: #090e0b;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+	transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ask-composer:focus-within,
+.reply-composer:focus-within {
+	border-color: var(--focus-line);
+	box-shadow: var(--focus-glow), 0 18px 50px rgba(0, 0, 0, 0.16);
+}
+
+/* Starts at three lines (15px x 1.65) and grows with the question, up to a comfortable height. */
+.ask-composer-text {
+	min-height: 75px;
+	max-height: 240px;
+	field-sizing: content;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	font-size: 15px;
+	line-height: 1.65;
+	resize: none;
+}
+
+.ask-composer-text:focus {
+	border: 0;
+	outline: 0;
+}
+
+.feedback-composer {
+	min-height: 0;
+	grid-template-rows: auto auto;
+	gap: 8px;
+	padding: 12px;
+	border-radius: 12px;
+}
+
+.feedback-composer-text {
+	min-height: 48px;
+	max-height: 200px;
+	overflow-y: auto;
+	resize: none;
+}
+
+/* Feedback heading: light weight and soft color so the faces stand out. */
+.feedback-title {
+	color: #d9e6df;
+	font-size: clamp(24px, 4vw, 30px);
+	font-weight: 400;
+	letter-spacing: -0.01em;
+}
+
+.feedback-question {
+	color: #a9bab1;
+	font-size: clamp(17px, 3vw, 21px);
+	font-weight: 300;
+}
+
+.feedback-panel {
+	border-color: rgba(165, 211, 190, 0.2);
+}
+
+.feedback-mood {
+	border-color: transparent;
+	background: rgba(255, 255, 255, 0.075);
+	color: var(--text);
+	/* A rounded tile, like the app's cards and buttons (scaled up for its size). */
+	width: clamp(48px, 13vw, 68px);
+	border-radius: 12px;
+	font-size: clamp(24px, 6vw, 32px);
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* Each rating: a face on a rounded tile with a short label underneath. */
+.feedback-mood-option {
+	display: grid;
+	justify-items: center;
+	gap: 10px;
+	padding: 0;
+	border: 0;
+	border-radius: 14px;
+	background: transparent;
+	cursor: pointer;
+}
+
+.feedback-mood-option:focus-visible {
+	outline-offset: 6px;
+}
+
+.feedback-mood-label {
+	color: var(--muted);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	transition: color 150ms ease;
+}
+
+.feedback-mood-option:hover .feedback-mood {
+	background: rgba(139, 224, 191, 0.12);
+}
+
+.feedback-mood-option:hover .feedback-mood-label {
+	color: var(--text);
+}
+
+.feedback-mood-option.is-selected .feedback-mood-label {
+	color: var(--mint);
+}
+
+.feedback-mood-option.is-selected .feedback-mood {
+	border-color: rgba(139, 224, 191, 0.48);
+	background: rgba(139, 224, 191, 0.16);
+	box-shadow: 0 0 24px rgba(139, 224, 191, 0.13);
+}
+
+.feedback-message {
+	min-height: 180px;
+	max-height: 320px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--text);
+	font-size: 16px;
+	overflow-y: auto;
+	outline: 0;
+	resize: none;
+}
+
+.feedback-message:focus,
+.feedback-message:focus-visible {
+	border: 0;
+	box-shadow: none;
+	outline: 0;
+}
+
+/* A thin, faint ring on the message box instead of the thick focus outline. */
+.feedback-message-frame {
+	transition: box-shadow 140ms ease;
+}
+
+.feedback-message-frame:focus-within {
+	box-shadow: 0 0 0 1px var(--focus-line), var(--focus-glow);
+}
+
+.feedback-image-button {
+	display: grid;
+	width: 32px;
+	height: 32px;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: rgba(139, 224, 191, 0.1);
+	color: var(--mint);
+	cursor: pointer;
+}
+
+.feedback-image-button:hover {
+	background: rgba(139, 224, 191, 0.18);
+}
+
+.feedback-message::placeholder {
+	color: #a7aca9;
+}
+
+.ask-composer-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-top: 10px;
+	border-top: 1px solid rgba(165, 211, 190, 0.1);
+}
+
+.ask-composer-tools {
+	display: flex;
+	min-width: 0;
+	align-items: center;
+	gap: 8px;
+}
+
+.course-picker {
+	position: relative;
+	display: flex;
+	min-width: 0;
+	height: 41px;
+	align-items: center;
+	gap: 8px;
+	padding: 0 12px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: rgba(19, 30, 26, 0.8);
+	color: var(--muted);
+}
+
+.course-picker-input {
+	width: 100%;
+	min-width: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--text);
+	font-size: 12px;
+	/* Text that does not fit, like the placeholder on phones, ends in "…" instead of a cut word. */
+	text-overflow: ellipsis;
+}
+
+/* The picker's frame shows focus softly, so the field inside needs no outline of its own. */
+.course-picker-input:focus-visible {
+	outline: 0;
+}
+
+.course-picker-icon,
+.course-picker-chevron {
+	flex: 0 0 auto;
+	color: #91a69a;
+}
+
+.course-picker-options {
+	position: absolute;
+	z-index: 20;
+	top: calc(100% + 6px);
+	right: 0;
+	left: 0;
+	max-height: 260px;
+	overflow-y: auto;
+	padding: 5px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: rgba(19, 30, 26, 0.96);
+	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+	backdrop-filter: blur(12px);
+}
+
+.course-picker-option {
+	display: flex;
+	width: 100%;
+	min-height: 38px;
+	align-items: center;
+	gap: 9px;
+	padding: 7px 9px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #dce8e1;
+	text-align: left;
+	cursor: pointer;
+	font-size: 12px;
+}
+
+.course-picker-option strong {
+	flex: 0 0 auto;
+	color: var(--mint);
+	font-size: 11px;
+}
+
+.course-picker-option span {
+	min-width: 0;
+	overflow: hidden;
+	color: #b6c7bd;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 11px;
+}
+
+.course-picker-option:hover,
+.course-picker-option.is-active {
+	background: rgba(139, 224, 191, 0.09);
+}
+
+.course-picker-option[aria-selected="true"] {
+	background: rgba(139, 224, 191, 0.12);
+}
+
+.course-picker-empty {
+	padding: 10px;
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.feed-course-picker {
+	width: 230px;
+	flex: 0 0 230px;
+}
+
+.ask-course-picker {
+	width: min(270px, 54vw);
+	min-height: 38px;
+	height: 40px;
+	padding: 0 11px;
+	border: 0;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.055);
+}
+
+/* The pill has no edge, so focus only lifts its background a little. */
+.ask-course-picker:focus-within {
+	background: rgba(255, 255, 255, 0.075);
+}
+
+.ask-course-picker .course-picker-input {
+	font-size: 11px;
+}
+
+.ask-course-picker .course-picker-icon,
+.ask-course-picker .course-picker-chevron {
+	width: 14px;
+	height: 14px;
+}
+
+.ask-attach-button {
+	display: grid !important;
+	width: 32px;
+	height: 32px;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 1px solid rgba(165, 211, 190, 0.18) !important;
+	border-radius: 8px !important;
+	background: rgba(255, 255, 255, 0.035) !important;
+	color: #c8d8cf !important;
+}
+
+.ask-attach-button:hover {
+	border-color: rgba(139, 224, 191, 0.45) !important;
+	background: rgba(139, 224, 191, 0.08) !important;
+	color: var(--mint) !important;
+}
+
+.ask-attachment-preview {
+	display: flex;
+	width: fit-content;
+	max-width: 100%;
+	align-items: center;
+	gap: 9px;
+	padding: 5px 0;
+}
+
+.ask-form-feedback {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 0 4px;
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.attachment-image {
+	width: 80px;
+	height: 60px;
+	border-radius: 5px;
+	object-fit: cover;
+}
+
+.attachment-name {
+	max-width: 220px;
+	overflow: hidden;
+	color: var(--muted);
+	font-size: 10px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.attachment-remove {
+	display: grid;
+	width: 28px;
+	height: 28px;
+	place-items: center;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+}
+
+.attachment-remove:hover {
+	background: rgba(255, 255, 255, 0.06);
+	color: var(--text);
+}
+
+.form-error {
+	color: var(--coral);
+	font-size: 11px;
+}
+
+.thread-screen {
+	width: min(100%, 860px);
+	margin: 0 auto;
+}
+
+.thread-panel {
+	padding: 8px 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+
+/* The original question sits in a subtle raised card so it stands out from the replies. */
+.thread-header {
+	padding: 24px;
+	border: 1px solid #2a302d;
+	border-radius: 12px;
+	background: #1c201e;
+}
+
+.thread-header h1 {
+	margin-top: 14px;
+	font-size: 22px;
+	line-height: 1.35;
+}
+
+.thread-body {
+	overflow-wrap: anywhere;
+	margin-top: 12px;
+	max-width: 72ch;
+	color: #c2cec7;
+	font-size: 13px;
+	line-height: 1.75;
+	white-space: pre-wrap;
+}
+
+.thread-attachment-image {
+	display: block;
+	width: min(100%, 560px);
+	height: auto;
+	max-height: 420px;
+	margin-top: 16px;
+	border-radius: 7px;
+	object-fit: contain;
+	object-position: left center;
+}
+
+.thread-author-line {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin-top: 18px;
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.thread-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 20px;
+	padding: 14px 0;
+	border-top: 1px solid var(--line);
+	border-bottom: 1px solid var(--line);
+}
+
+.inline-note {
+	color: var(--amber);
+	font-size: 11px;
+}
+
+.replies-section {
+	padding-top: 19px;
+	/* The same faint mint glows as chat, so the glass replies have something to frost. */
+	background:
+		radial-gradient(50% 40% at 90% 20%, rgba(139, 224, 191, 0.05), transparent 70%),
+		radial-gradient(45% 35% at 5% 80%, rgba(101, 207, 170, 0.04), transparent 70%);
+}
+
+.section-heading-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.section-heading-row h2 {
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.section-count {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.reply-list {
+	display: grid;
+	margin-top: 11px;
+}
+
+.reply-group {
+	border-bottom: 1px solid var(--line);
+}
+
+/* Separate each new top-level reply from the thread above it. */
+.reply-group + .reply-group {
+	margin-top: 24px;
+}
+
+.reply-item {
+	position: relative;
+	display: flex;
+	gap: 12px;
+	padding: 16px 0;
+}
+
+/* Answers sit indented under the reply, in line with its text (29px avatar + 12px gap). */
+.reply-children {
+	padding-left: 41px;
+}
+
+/*
+ * Thread lines, like a discussion board: a thin line drops from a reply's avatar and curves
+ * into each answer's avatar. The line sits under the parent avatar's center (14.5px in).
+ */
+.reply-thread {
+	position: relative;
+}
+
+.reply-thread:has(> .reply-children) > .reply-item::after {
+	position: absolute;
+	top: 49px;
+	bottom: 0;
+	left: 14px;
+	border-left: 1.5px solid var(--line-strong);
+	content: "";
+}
+
+.reply-thread.is-branch:has(> .reply-children) > .reply-item::after {
+	top: 41px;
+}
+
+/* The curve into each answer, ending just before its avatar. */
+.reply-thread.is-branch::before {
+	position: absolute;
+	top: 0;
+	left: -27px;
+	width: 22px;
+	height: 23px;
+	border-bottom: 1.5px solid var(--line-strong);
+	border-left: 1.5px solid var(--line-strong);
+	border-bottom-left-radius: 12px;
+	content: "";
+}
+
+/* The line keeps going past an answer when more answers follow it. */
+.reply-thread.is-branch:not(:last-child)::after {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: -27px;
+	border-left: 1.5px solid var(--line-strong);
+	content: "";
+}
+
+/* The reply box curves in at the height of its quote. */
+.reply-thread.is-branch:has(> .comment-composer)::before {
+	height: 14px;
+}
+
+/* Deep threads stop indenting after four levels, so they stay readable on phones. */
+.reply-children.is-flat {
+	padding-left: 0;
+}
+
+.reply-children.is-flat > .reply-thread.is-branch::before,
+.reply-children.is-flat > .reply-thread.is-branch::after,
+.reply-thread:has(> .reply-children.is-flat) > .reply-item::after {
+	display: none;
+}
+
+.reply-item.is-nested {
+	padding: 8px 0 16px;
+}
+
+.reply-content {
+	min-width: 0;
+	flex: 1;
+}
+
+.reply-byline {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+}
+
+.reply-byline strong {
+	font-size: 14px;
+}
+
+.reply-byline time {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+/* The reply the asker marked as helpful, in the course-tag pill style. */
+.accepted-tag {
+	gap: 4px;
+	align-self: center;
+}
+
+/* Time under a message, a few pixels below the bubble. */
+.message-stack .card-time {
+	margin-top: 0;
+	padding: 0 4px;
+	color: var(--muted);
+	font-size: 11px;
+}
+
+/* A reply's text sits in a bubble like chat: a dark surface for others, mint for your own. */
+.reply-content > p {
+	width: fit-content;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	margin-top: 6px;
+	padding: 8px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 4px 12px 12px 12px;
+	background-color: rgba(255, 255, 255, 0.04);
+	color: #f4f4f5;
+	font-size: 14px;
+	line-height: 1.65;
+	white-space: pre-wrap;
+}
+
+.reply-image {
+	display: block;
+	width: auto;
+	max-width: min(100%, 360px);
+	height: auto;
+	max-height: 280px;
+	margin-top: 8px;
+	border-radius: 8px;
+	object-fit: contain;
+}
+
+.reply-item.is-own .reply-content > p {
+	border-color: rgba(139, 224, 191, 0.14);
+	background-color: #1b322a;
+	color: #c4f2de;
+}
+
+.reply-actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: 8px;
+}
+
+/* On replies the smiley and ⋯ stay faintly visible, as in discussion boards. */
+.reply-actions .react-button {
+	opacity: 0.7;
+}
+
+.reply-actions .react-button:hover,
+.reply-actions .react-button[aria-expanded="true"] {
+	opacity: 1;
+}
+
+/* A deleted reply keeps its place so answers under it still make sense. */
+.reply-item.is-deleted {
+	align-items: center;
+}
+
+.reply-deleted {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--muted);
+	font-size: 13px;
+	font-style: italic;
+}
+
+.reply-edit {
+	margin: 8px 0 4px;
+}
+
+.reply-edit-buttons {
+	display: flex;
+	gap: 6px;
+}
+
+/* Reactions on a public reply sit at the start of its action row. */
+.reply-reactions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.reply-action {
+	margin-top: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--muted);
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 650;
+}
+
+.reply-action:hover {
+	color: var(--mint);
+}
+
+/* Reply box: an elevated card in the thread. */
+.nested-composer {
+	position: relative;
+	display: grid;
+	gap: 8px;
+	margin: 8px 0 16px;
+	padding: 12px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: #161f1c;
+	transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.nested-composer:focus-within {
+	border-color: var(--focus-line);
+	box-shadow: var(--focus-glow);
+}
+
+.nested-composer-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-top: 8px;
+	border-top: 1px solid #24332e;
+}
+
+/* Small info (times, dates, counts, hints, meta lines) is one size everywhere: 11px, muted. */
+.composer-hint {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.sound-note {
+	min-height: 16px;
+	margin: -6px 18px 10px;
+}
+
+.sound-note:empty {
+	min-height: 0;
+	margin: 0;
+}
+
+.composer-hint kbd {
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.08);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 10px;
+}
+
+.reply-quote-close {
+	display: grid;
+	padding: 2px;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--muted);
+	cursor: pointer;
+	place-items: center;
+}
+
+.reply-quote-close:hover {
+	color: var(--text);
+}
+
+/* Nested reply box: a slim comment field with the send arrow inside. */
+.comment-composer {
+	position: relative;
+	display: grid;
+	gap: 6px;
+	margin: 2px 0 14px;
+}
+
+.comment-composer-quote {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.comment-composer-quote strong {
+	flex: 0 0 auto;
+	color: var(--mint);
+}
+
+.comment-composer-quote span {
+	overflow: hidden;
+	min-width: 0;
+	flex: 1;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.comment-composer-field {
+	display: flex;
+	align-items: flex-end;
+	gap: 6px;
+	padding: 3px 3px 3px 12px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: #161f1c;
+	transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.comment-composer-field:focus-within {
+	border-color: var(--focus-line);
+	box-shadow: var(--focus-glow);
+}
+
+.comment-composer textarea {
+	min-width: 0;
+	max-height: 120px;
+	flex: 1;
+	padding: 5px 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--text);
+	font-size: 13px;
+	line-height: 1.45;
+	overflow-y: auto;
+	resize: none;
+}
+
+.comment-composer .button-icon {
+	width: 28px;
+	height: 28px;
+	min-height: 28px;
+}
+
+.comment-composer .button-icon svg {
+	width: 15px;
+	height: 15px;
+}
+
+.nested-composer textarea {
+	display: block;
+	width: 100%;
+	min-height: 0;
+	max-height: 160px;
+	padding: 6px 10px;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--text);
+	font-size: 14px;
+	line-height: 1.45;
+	overflow-y: auto;
+	resize: none;
+}
+
+/* Code and math snippets sit in subtle emerald-tinted dark pills, on every surface. */
+.inline-code {
+	padding: 2px 6px;
+	border: 1px solid rgba(139, 224, 191, 0.2);
+	border-radius: 4px;
+	background: rgba(2, 44, 34, 0.6);
+	color: #a7f3d0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+}
+
+.thread-empty {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin-top: 12px;
+	padding: 14px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.025);
+	color: var(--muted);
+	font-size: 13px;
+}
+
+/* The reply box uses the Ask box's card: same border, corners, surface and focus glow. */
+.reply-composer {
+	display: grid;
+	gap: 9px;
+	margin-top: 16px;
+	padding: 12px 14px;
+	border: 1px solid rgba(165, 211, 190, 0.16);
+	border-radius: 18px;
+	background: #090e0b;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+	transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.reply-composer textarea,
+.message-composer textarea {
+	width: 100%;
+	min-height: 74px;
+	padding: 8px;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--text);
+	font-size: 12px;
+	resize: vertical;
+}
+
+/* Like the Ask box: starts at three lines and grows with the text. */
+.reply-composer textarea {
+	min-height: 75px;
+	max-height: 240px;
+	field-sizing: content;
+	padding: 2px 2px 0;
+	font-size: 14px;
+	line-height: 1.6;
+	resize: none;
+}
+
+.composer-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	color: var(--muted);
+	font-size: 10px;
+}
+
+.resolved-note {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin-top: 18px;
+	color: var(--mint);
+	font-size: 11px;
+}
+
+/* The chat fills the window like a messaging app: messages scroll, the box stays at the bottom. */
+.conversation-panel {
+	display: flex;
+	height: max(440px, calc(100dvh - 230px));
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.conversation-header {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	padding: 16px 18px;
+	border-bottom: 1px solid var(--line);
+}
+
+.conversation-person {
+	min-width: 0;
+	flex: 1;
+}
+
+.conversation-person h1 {
+	font-size: 13px;
+}
+
+.conversation-person p {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.linked-request-note {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 9px 18px;
+	border-bottom: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.linked-request-note svg {
+	color: var(--mint);
+}
+
+/* Messages rest at the bottom, so the newest sits right above the message box. */
+.conversation-messages {
+	display: grid;
+	min-height: 0;
+	flex: 1;
+	align-content: safe end;
+	gap: 0;
+	overflow-y: auto;
+	padding: 22px 18px;
+	/* Faint mint glows behind the messages give the glass bubbles something to frost. */
+	background:
+		radial-gradient(60% 50% at 85% 15%, rgba(139, 224, 191, 0.06), transparent 70%),
+		radial-gradient(55% 45% at 10% 85%, rgba(101, 207, 170, 0.05), transparent 70%);
+}
+
+.message-line {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+/* Back-to-back messages from the same person stack tightly. */
+.message-line.is-grouped {
+	margin-top: 6px;
+}
+
+.avatar-spacer {
+	width: 25px;
+	flex: 0 0 auto;
+}
+
+/* "Today", "Yesterday" or a date where the day changes. */
+.chat-day {
+	justify-self: center;
+	margin-top: 18px;
+	padding: 3px 11px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.05);
+	color: var(--muted);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.conversation-messages > :first-child {
+	margin-top: 0;
+}
+
+/* My chats. Phones and small screens show one column: the list, or the open chat. */
+.chats-split.has-open-chat .chats-list-pane,
+.chats-placeholder,
+.chats-collapse {
+	display: none;
+}
+
+/* The open chat in the list, tinted like the active sidebar link. */
+.surface-row.is-active {
+	background: rgba(69, 136, 104, 0.17);
+	box-shadow: inset 0 0 0 1px rgba(139, 224, 191, 0.13);
+}
+
+/* Wide screens: the list on the left, the open chat on the right, in one panel fitted to the
+   window. Each side scrolls on its own; the chat header and message box stay in place. */
+@media (min-width: 1024px) {
+	.app-frame:has(.chats-split) {
+		min-height: 100dvh;
+	}
+
+	.page-content:has(.chats-split) {
+		padding-bottom: 44px;
+	}
+
+	.chats-split {
+		display: grid;
+		height: max(480px, calc(100dvh - 146px));
+		/* The list is up to 380px wide and narrows on smaller screens so the chat keeps room. */
+		grid-template-columns: clamp(280px, 36%, 380px) minmax(0, 1fr);
+		transition: grid-template-columns 220ms ease;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		background: rgba(17, 26, 23, 0.76);
+	}
+
+	.chats-split .chats-list-pane,
+	.chats-split.has-open-chat .chats-list-pane {
+		display: flex;
+		min-height: 0;
+		flex-direction: column;
+		gap: 0;
+		border-right: 1px solid var(--line);
+	}
+
+	/* The heading shrinks to a header the same height as the chat's own. */
+	.chats-heading {
+		min-height: 71px;
+		align-items: center;
+		padding: 0 18px;
+	}
+
+	.chats-heading .eyebrow,
+	.chats-heading .page-subtitle {
+		display: none;
+	}
+
+	.chats-heading h1 {
+		font-size: 17px;
+	}
+
+	.chats-list {
+		min-height: 0;
+		flex: 1;
+		align-content: start;
+		overflow-y: auto;
+		padding: 8px;
+	}
+
+	.chats-view-pane {
+		display: flex;
+		min-width: 0;
+		min-height: 0;
+		flex-direction: column;
+	}
+
+	.chats-view-pane > .chat-screen {
+		display: flex;
+		height: 100%;
+		flex-direction: column;
+	}
+
+	.chat-back {
+		display: none;
+	}
+
+	.chats-view-pane .conversation-panel {
+		height: auto;
+		min-height: 0;
+		flex: 1;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+	}
+
+	.chats-placeholder {
+		display: grid;
+		height: 100%;
+		align-content: center;
+	}
+
+	/* The button that shrinks the list to a strip of avatars, and opens it again. */
+	.chats-collapse {
+		display: inline-flex;
+		width: 32px;
+		flex: none;
+		padding: 0;
+		justify-content: center;
+	}
+
+	.chats-split.is-collapsed {
+		grid-template-columns: 72px minmax(0, 1fr);
+	}
+
+	.is-collapsed .chats-heading {
+		justify-content: center;
+		padding: 0;
+	}
+
+	.is-collapsed .chats-heading > div,
+	.is-collapsed .chats-list-pane .empty-state,
+	.is-collapsed .chats-list .surface-row-copy,
+	.is-collapsed .chats-list .surface-row::after {
+		display: none;
+	}
+
+	.is-collapsed .chats-list {
+		padding: 8px 6px;
+	}
+
+	.is-collapsed .chats-list .surface-row {
+		justify-content: center;
+		padding: 10px 0;
+	}
+}
+
+.message-line.is-own {
+	justify-content: flex-end;
+}
+
+.message-stack {
+	display: grid;
+	max-width: min(78%, 510px);
+	gap: 4px;
+}
+
+.message-line.is-own .message-stack {
+	justify-items: end;
+}
+
+.message-body {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.message-line.is-own .message-body {
+	flex-direction: row-reverse;
+}
+
+.react-button {
+	display: grid;
+	width: 28px;
+	height: 28px;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.message-line:hover .react-button,
+.reply-item:hover .react-button,
+.react-button:focus-visible,
+.react-button[aria-expanded="true"] {
+	opacity: 1;
+}
+
+.react-button:hover,
+.react-button[aria-expanded="true"] {
+	background: rgba(255, 255, 255, 0.06);
+	color: var(--mint);
+}
+
+@media (hover: none) {
+	.react-button {
+		opacity: 0.7;
+	}
+}
+
+.reaction-picker {
+	position: absolute;
+	z-index: 3;
+	bottom: calc(100% + 6px);
+	left: 0;
+	display: flex;
+	gap: 2px;
+	padding: 4px;
+	border: 1px solid #24332e;
+	border-radius: 999px;
+	background: #161f1c;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+	animation: picker-in 0.16s ease-out;
+}
+
+.reaction-picker.is-below {
+	top: calc(100% + 6px);
+	bottom: auto;
+}
+
+.reaction-anchor {
+	position: relative;
+	display: inline-flex;
+}
+
+/* The emoji button beside every writing box, and its grid of emojis above it. */
+.emoji-insert {
+	position: relative;
+	display: inline-flex;
+}
+
+.emoji-panel {
+	position: absolute;
+	z-index: 6;
+	right: 0;
+	bottom: calc(100% + 8px);
+	display: grid;
+	grid-template-columns: repeat(8, 34px);
+	gap: 2px;
+	padding: 6px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: rgba(19, 30, 26, 0.97);
+	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+	animation: picker-in 0.16s ease-out;
+}
+
+.emoji-panel button {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	place-items: center;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	font-size: 19px;
+	cursor: pointer;
+	transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.emoji-panel button:hover {
+	background: rgba(255, 255, 255, 0.08);
+	transform: scale(1.15);
+}
+
+.composer-send {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.reaction-picker.is-end {
+	right: 0;
+	left: auto;
+}
+
+.reaction-picker button {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	place-items: center;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	font-size: 19px;
+	cursor: pointer;
+	transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.reaction-picker button:hover {
+	background: rgba(255, 255, 255, 0.08);
+	transform: scale(1.15);
+}
+
+.reaction-picker button.is-mine {
+	background: rgba(139, 224, 191, 0.16);
+}
+
+@keyframes picker-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px) scale(0.96);
+	}
+}
+
+.message-bubble-wrap {
+	position: relative;
+	min-width: 0;
+}
+
+/* Just under the bubble, above the time: left for their messages, right for yours. */
+.message-reactions {
+	display: flex;
+	gap: 4px;
+	margin-top: 2px;
+	padding: 0 4px;
+}
+
+.message-line.is-own .message-reactions {
+	justify-content: flex-end;
+}
+
+/* Reactions are just the emojis (in full color) and a count, no box; slightly soft until you point at them. */
+.reaction-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 2px 0;
+	border: 0;
+	background: transparent;
+	color: var(--muted);
+	font-size: 13px;
+	font-weight: 650;
+	line-height: 1.4;
+	cursor: pointer;
+	opacity: 0.85;
+	transition: opacity 140ms ease;
+}
+
+.reaction-chip:hover,
+.reaction-chip:focus-visible {
+	opacity: 1;
+}
+
+.reaction-emojis {
+	letter-spacing: 1px;
+}
+
+.reaction-count {
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	animation: count-pop 260ms ease;
+}
+
+@keyframes count-pop {
+	from {
+		transform: scale(1.35);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reaction-count {
+		animation: none;
+	}
+}
+
+/* Your own reaction: the count turns mint; the emojis stay as faded as the rest. */
+.reaction-chip.is-mine {
+	color: var(--mint);
+}
+
+.message-author {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+/* Snug, evenly padded bubble so one line of text sits centered. */
+.message-bubble {
+	overflow-wrap: anywhere;
+	padding: 7px 10px 7px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 12px 12px 12px 4px;
+	background-color: rgba(255, 255, 255, 0.04);
+	color: #f4f4f5;
+	font-size: 12px;
+	line-height: 1.6;
+	white-space: pre-wrap;
+}
+
+.voice-note-bubble {
+	display: grid;
+	gap: 7px;
+	min-width: min(250px, 100%);
+	padding: 10px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 12px 12px 12px 4px;
+	background-color: rgba(255, 255, 255, 0.04);
+	color: #f4f4f5;
+	font-size: 10px;
+}
+
+.is-own .voice-note-bubble {
+	border-color: rgba(139, 224, 191, 0.14);
+	border-radius: 12px 12px 4px 12px;
+	background-color: #1b322a;
+	color: #c4f2de;
+}
+
+.voice-note-bubble audio {
+	width: min(280px, 100%);
+	height: 34px;
+	accent-color: var(--mint);
+}
+
+.is-own .message-bubble {
+	border-color: rgba(139, 224, 191, 0.14);
+	border-radius: 12px 12px 4px 12px;
+	background-color: #1b322a;
+	color: #c4f2de;
+}
+
+.conversation-empty {
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	gap: 8px;
+	color: var(--muted);
+	font-size: 13px;
+	text-align: center;
+}
+
+.composer-tools {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 0;
+}
+
+.composer-tools .button-compact {
+	padding: 0 6px;
+}
+
+/* The ⋯ menu on your own message, styled like the reaction picker. */
+.message-menu {
+	position: absolute;
+	z-index: 3;
+	right: 0;
+	bottom: calc(100% + 6px);
+	display: grid;
+	min-width: 168px;
+	padding: 5px;
+	border: 1px solid #24332e;
+	border-radius: 12px;
+	background: #161f1c;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+	animation: picker-in 0.16s ease-out;
+}
+
+.message-menu.is-start {
+	right: auto;
+	left: 0;
+}
+
+.message-menu.is-below {
+	top: calc(100% + 6px);
+	bottom: auto;
+}
+
+.message-menu button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--text);
+	cursor: pointer;
+	font-size: 13px;
+	text-align: left;
+}
+
+.message-menu button:hover {
+	background: rgba(255, 255, 255, 0.06);
+}
+
+.message-menu button.is-danger {
+	color: var(--coral);
+}
+
+.message-menu-title {
+	padding: 6px 10px 4px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+/* A deleted message keeps its place as a quiet, italic note. */
+.message-bubble.is-deleted {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	border-style: dashed;
+	background: transparent;
+	color: var(--muted);
+	font-style: italic;
+}
+
+/* Shown above the message box while you edit a message. */
+.chat-editing {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 14px 8px;
+	padding: 8px 10px;
+	border-left: 2px solid var(--mint);
+	border-radius: 8px;
+	background: rgba(139, 224, 191, 0.06);
+	color: var(--mint);
+}
+
+.chat-editing-copy {
+	display: grid;
+	min-width: 0;
+	flex: 1;
+	font-size: 12px;
+}
+
+.chat-editing-copy span {
+	overflow: hidden;
+	color: var(--muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.chat-attachment-preview {
+	margin: 0 14px 8px;
+}
+
+/* A photo fills the top of its bubble; any text sits underneath. */
+.message-bubble.has-image {
+	display: grid;
+	width: min(328px, 100%);
+	gap: 6px;
+	padding: 4px;
+}
+
+.message-bubble.has-image p {
+	padding: 2px 8px 4px;
+}
+
+.message-image {
+	display: block;
+	width: min(320px, 100%);
+	height: auto;
+	max-height: 320px;
+	border-radius: 9px;
+	object-fit: cover;
+}
+
+.message-composer {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+	margin: 0 14px 14px;
+	padding: 6px 7px 6px 12px;
+	border: 1px solid rgba(165, 211, 190, 0.16);
+	border-radius: 9px;
+	background: rgba(7, 14, 11, 0.56);
+	transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.message-composer:focus-within {
+	border-color: var(--focus-line);
+	box-shadow: var(--focus-glow);
+}
+
+.message-composer textarea {
+	min-height: 36px;
+	max-height: 120px;
+	resize: vertical;
+}
+
+.voice-recording {
+	display: flex;
+	min-width: 0;
+	min-height: 38px;
+	flex: 1;
+	align-items: center;
+	gap: 8px;
+}
+
+.recording-indicator {
+	width: 8px;
+	height: 8px;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	background: var(--coral);
+	box-shadow: 0 0 12px rgba(233, 139, 125, 0.55);
+}
+
+.recording-time {
+	flex: 1;
+	color: var(--text);
+	font-size: 11px;
+}
+
+/* Flat glass: see-through tints with only a light blur and a hairline edge (no sheen or shadow).
+   Incoming is a dark surface with soft white text; your own is solid deep mint-green with pale mint text. */
+.message-bubble,
+.voice-note-bubble,
+.is-own .message-bubble,
+.is-own .voice-note-bubble,
+.reply-content > p {
+	backdrop-filter: blur(4px);
+}
+
+/* Your own bubbles are fully flat: a solid deep mint-green, no blur. */
+.is-own .message-bubble,
+.is-own .voice-note-bubble,
+.reply-item.is-own .reply-content > p {
+	backdrop-filter: none;
+}
+
+.message-bubble.is-deleted,
+.is-own .message-bubble.is-deleted {
+	background-image: none;
+	box-shadow: none;
+	backdrop-filter: none;
+}
+
+.unread-dot {
+	width: 7px;
+	height: 7px;
+	flex: 0 0 auto;
+}
+
+.auth-layout {
+	display: grid;
+	min-height: 100dvh;
+	place-items: center;
+	padding: 32px 18px;
+}
+
+.auth-panel {
+	width: min(100%, 420px);
+	padding: 25px;
+	border: 1px solid var(--line-strong);
+	border-radius: 12px;
+	background: rgba(17, 26, 23, 0.9);
+	box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+}
+
+.auth-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.auth-brand {
+	display: flex;
+	margin: 27px 0 24px;
+}
+
+.auth-panel h1 {
+	margin-bottom: 8px;
+	font-size: 25px;
+}
+
+.auth-description {
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.auth-form {
+	display: grid;
+	gap: 8px;
+	margin-top: 21px;
+}
+
+.sample-account-list {
+	display: grid;
+	gap: 8px;
+	margin: 3px 0 5px;
+	color: var(--muted);
+	font-size: 10px;
+}
+
+.sample-account-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.sample-account-buttons button {
+	min-height: 28px;
+	padding: 0 9px;
+	border: 1px solid var(--line-strong);
+	border-radius: 8px;
+	background: transparent;
+	color: #d0e0d6;
+	cursor: pointer;
+	font-size: 10px;
+}
+
+.sample-account-buttons button:hover {
+	border-color: var(--mint);
+	color: var(--mint);
+}
+
+.sample-account-list small {
+	color: #84988d;
+	font-size: 9px;
+}
+
+/* Fits its text like every other button, instead of stretching across the card. */
+.auth-submit {
+	justify-self: start;
+	margin-top: 8px;
+}
+
+.auth-switch {
+	margin-top: 18px;
+	color: var(--muted);
+	font-size: 11px;
+	text-align: center;
+}
+
+.auth-switch a {
+	color: var(--mint);
+	font-weight: 650;
+}
+
+.auth-campus {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	margin-top: 21px;
+	padding-top: 14px;
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 10px;
+}
+
+.auth-campus svg {
+	color: var(--mint);
+}
+
+.boot-screen {
+	display: flex;
+	min-height: 100dvh;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.route-loading {
+	min-height: 45vh;
+	display: grid;
+	place-items: center;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.mobile-nav {
+	display: none;
+}
+
+@media (max-width: 900px) {
+	.sidebar {
+		width: 216px;
+		flex-basis: 216px;
+	}
+
+	.page-content {
+		padding-right: 26px;
+		padding-left: 26px;
+	}
+
+	.topbar {
+		padding-right: 26px;
+		padding-left: 26px;
+	}
+}
+
+@media (max-width: 700px) {
+	.sidebar {
+		display: none;
+	}
+
+	.topbar {
+		height: 52px;
+		padding: 0 18px;
+	}
+
+	.topbar-profile,
+	.topbar-actions .topbar-feedback {
+		display: inline-grid;
+	}
+
+	.page-content {
+		padding: 26px 18px 100px;
+	}
+
+	.mobile-nav {
+		position: fixed;
+		z-index: 10;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		display: grid;
+		height: 68px;
+		grid-template-columns: repeat(5, 1fr);
+		padding: 6px 6px max(6px, env(safe-area-inset-bottom));
+		border-top: 1px solid var(--line-strong);
+		background: rgba(14, 22, 19, 0.96);
+		backdrop-filter: blur(18px);
+	}
+
+	.mobile-nav-link {
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		gap: 3px;
+		color: var(--muted);
+		font-size: 9px;
+	}
+
+	.mobile-nav-link.is-active {
+		color: var(--mint);
+	}
+
+	.mobile-icon-wrap {
+		position: relative;
+		display: grid;
+		min-width: 28px;
+		min-height: 25px;
+		place-items: center;
+	}
+
+	.mobile-count-dot {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 6px;
+		height: 6px;
+	}
+
+	/* iPhones zoom into any text box under 16px when tapped; 16px keeps the page still.
+	   !important wins over each box's own desktop text size. */
+	input:not([type="file"]),
+	textarea,
+	select {
+		font-size: 16px !important;
+	}
+}
+
+@media (max-width: 520px) {
+	.page-content {
+		padding: 23px 14px 94px;
+	}
+
+	.page-heading {
+		flex-direction: column;
+		/* Buttons keep their own width, like every other button (no full-width stretch). */
+		align-items: flex-start;
+		gap: 18px;
+		padding-bottom: 22px;
+	}
+
+	.page-heading h1 {
+		font-size: 25px;
+	}
+
+	.screen-stack {
+		gap: 22px;
+	}
+
+	.feed-toolbar {
+		display: grid;
+		grid-template-columns: 1fr auto;
+	}
+
+	.search-field {
+		grid-column: 1 / -1;
+	}
+
+	.feed-course-picker {
+		width: 100%;
+		flex-basis: auto;
+	}
+
+	.segmented-control {
+		justify-self: end;
+	}
+
+	.segment {
+		padding: 0 8px;
+	}
+
+	.feed-summary span:last-child {
+		display: none;
+	}
+
+	.surface-row {
+		padding: 12px 4px;
+	}
+
+	.surface-row:not(:last-child)::after {
+		right: 4px;
+		left: 66px;
+	}
+
+	.form-panel,
+	.thread-panel {
+		padding: 8px 0;
+	}
+
+	.ask-composer {
+		padding: 12px 14px;
+		border-radius: 15px;
+	}
+
+	/* The picker gives up width first, so the tools and Post fit on the smallest phones. */
+	.ask-composer-tools {
+		flex: 1 1 auto;
+	}
+
+	.ask-course-picker {
+		width: auto;
+		max-width: 210px;
+		flex: 1 1 210px;
+	}
+
+	.question-input {
+		min-height: 145px;
+	}
+
+	.thread-header h1 {
+		font-size: 18px;
+	}
+
+	.thread-actions {
+		gap: 4px;
+	}
+
+	.thread-actions .button {
+		font-size: 10px;
+	}
+
+	.conversation-header {
+		padding: 13px;
+	}
+
+	.conversation-panel {
+		height: max(420px, calc(100dvh - 250px));
+	}
+
+	.conversation-messages {
+		padding: 17px 12px;
+	}
+
+	.auth-panel {
+		padding: 21px 17px;
+	}
+
+	.auth-panel h1 {
+		font-size: 22px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+		animation: none !important;
+	}
+}
+
+@theme inline {
+	--font-heading: var(--font-display);
+	--font-sans: var(--font-ui);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--surface-raised);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+	--background: oklch(0.145 0 0);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.205 0 0);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.205 0 0);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.922 0 0);
+	--primary-foreground: oklch(0.205 0 0);
+	--secondary: oklch(0.269 0 0);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.269 0 0);
+	--muted-foreground: oklch(0.708 0 0);
+	--accent: oklch(0.269 0 0);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.556 0 0);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--sidebar: oklch(0.205 0 0);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.488 0.243 264.376);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.269 0 0);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+	}
+  body {
+    @apply bg-background text-foreground;
+	}
   html {
-    color-scheme: dark;
-  }
+    @apply font-sans;
+	}
 }
