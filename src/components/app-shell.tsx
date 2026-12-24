@@ -7,6 +7,7 @@ import { Bell, GraduationCap, HeartHandshake, Megaphone, MessageCircle, Messages
 import { useDemo } from "@/components/demo-provider";
 import { Avatar } from "@/components/ui/avatar";
 import { displayName } from "@/lib/names";
+import { useEdgeBounce } from "@/components/ui/use-edge-bounce";
 import { playIncomingSound } from "@/components/ui/use-typing-sounds";
 import type { ReactNode } from "react";
 
@@ -30,6 +31,7 @@ function pageName(pathname: string) {
 function AppShellContent({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { currentUser, unreadCount, ready } = useDemo();
+  useEdgeBounce();
   // A soft water-drop sound when a new notification comes in (not on page load or account switch).
   const seenRef = useRef<{ userId: string; count: number } | null>(null);
   useEffect(() => {

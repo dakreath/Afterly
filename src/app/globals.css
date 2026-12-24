@@ -73,6 +73,8 @@ body {
 html {
 	scroll-behavior: smooth;
 	scrollbar-gutter: stable;
+	/* Stop steadily at the end. The small bounce on a firm swipe is use-edge-bounce.ts. */
+	overscroll-behavior-y: none;
 }
 
 body {
@@ -81,7 +83,7 @@ body {
 		var(--canvas);
 	color: var(--text);
 	font-family: var(--font-ui);
-	font-size: 15px;
+	font-size: 16px;
 	line-height: 1.55;
 	-webkit-font-smoothing: antialiased;
 }
@@ -150,14 +152,12 @@ textarea,
 .conversation-messages,
 .chats-list,
 .feedback-message {
-	overscroll-behavior: contain;
+	overscroll-behavior: none;
 }
 
-/* 1px taller than the screen so even short pages count as scrollable: Chrome only bounces
-   a page that can scroll. */
 .app-frame {
 	display: flex;
-	min-height: calc(100dvh + 1px);
+	min-height: 100dvh;
 }
 
 .sidebar {
@@ -190,13 +190,13 @@ textarea,
 	background: linear-gradient(145deg, #163d30, #10241d);
 	color: var(--mint);
 	font-family: var(--font-heading);
-	font-size: 17px;
+	font-size: 18px;
 	font-weight: 800;
 }
 
 .brand-name {
 	font-family: var(--font-heading);
-	font-size: 20px;
+	font-size: 22px;
 	font-weight: 750;
 }
 
@@ -215,7 +215,7 @@ textarea,
 	border: 1px solid transparent;
 	border-radius: 8px;
 	color: #b6c4bd;
-	font-size: 13px;
+	font-size: 14px;
 	transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
@@ -242,7 +242,7 @@ textarea,
 	border-radius: 999px;
 	background: rgba(139, 224, 191, 0.16);
 	color: var(--mint);
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 700;
 }
 
@@ -275,7 +275,7 @@ textarea,
 	background: linear-gradient(145deg, hsl(var(--avatar-hue, 157) 36% var(--avatar-fill, 22%)), hsl(var(--avatar-hue, 157) 30% 15%));
 	color: hsl(var(--avatar-hue, 157) 70% 88%);
 	font-family: var(--font-display);
-	font-size: 14px;
+	font-size: 15px;
 	font-weight: 700;
 }
 
@@ -302,39 +302,39 @@ textarea,
 .avatar-large {
 	width: 64px;
 	height: 64px;
-	font-size: 24px;
+	font-size: 26px;
 }
 
 .avatar-small {
 	width: 29px;
 	height: 29px;
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .avatar-tiny {
 	width: 25px;
 	height: 25px;
-	font-size: 10px;
+	font-size: 11px;
 }
 
 .sidebar-user {
 	display: grid;
 	min-width: 0;
 	gap: 1px;
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .sidebar-user strong {
 	overflow: hidden;
 	color: var(--text);
-	font-size: 12px;
+	font-size: 13px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
 .sidebar-user span {
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .text-link:hover {
@@ -367,7 +367,7 @@ textarea,
 	align-items: center;
 	gap: 9px;
 	color: var(--muted);
-	font-size: 12px;
+	font-size: 13px;
 	white-space: nowrap;
 }
 
@@ -477,7 +477,7 @@ textarea,
 	min-width: 0;
 	flex: 1;
 	gap: 4px;
-	font-size: 14px;
+	font-size: 15px;
 }
 
 .student-row-chevron {
@@ -525,14 +525,14 @@ textarea,
 .eyebrow {
 	margin-bottom: 6px;
 	color: var(--mint);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: 750;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
 
 .page-heading h1 {
-	font-size: 29px;
+	font-size: 31px;
 	font-weight: 750;
 	line-height: 1.2;
 }
@@ -540,7 +540,7 @@ textarea,
 .page-subtitle {
 	margin-top: 8px;
 	color: var(--muted);
-	font-size: 14px;
+	font-size: 15px;
 }
 
 /* Every button is 32px tall, the same as the send (enter) buttons. */
@@ -554,7 +554,7 @@ textarea,
 	border: 1px solid transparent;
 	border-radius: 8px;
 	cursor: pointer;
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 700;
 	transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
 }
@@ -613,7 +613,7 @@ textarea,
 .button-compact {
 	min-height: 32px;
 	padding: 0 11px;
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .feed-toolbar {
@@ -645,7 +645,7 @@ textarea,
 	outline: 0;
 	background: transparent;
 	color: var(--text);
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .search-field input::placeholder,
@@ -676,7 +676,7 @@ input::placeholder {
 	background: transparent;
 	color: var(--muted);
 	cursor: pointer;
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .segment.is-selected {
@@ -722,7 +722,7 @@ input::placeholder {
 	justify-content: space-between;
 	padding: 4px 2px 0;
 	color: var(--muted);
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .feed-summary span:first-child {
@@ -768,7 +768,7 @@ input::placeholder {
 .surface-row .avatar {
 	width: 48px;
 	height: 48px;
-	font-size: 17px;
+	font-size: 18px;
 }
 
 .surface-row-copy {
@@ -790,7 +790,7 @@ input::placeholder {
 
 .surface-row-top strong {
 	overflow: hidden;
-	font-size: 15px;
+	font-size: 16px;
 	font-weight: 650;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -799,7 +799,7 @@ input::placeholder {
 .surface-row-top time {
 	flex: 0 0 auto;
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .surface-row-when {
@@ -822,7 +822,7 @@ input::placeholder {
 .surface-row-message {
 	overflow: hidden;
 	color: #c5d1ca;
-	font-size: 14px;
+	font-size: 15px;
 	line-height: 1.45;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -842,7 +842,7 @@ input::placeholder {
 	align-items: center;
 	gap: 6px;
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 /* A long title in the meta line shortens with "…" instead of wrapping. */
@@ -885,7 +885,7 @@ input::placeholder {
 
 .contribution-card-label {
 	color: var(--mint);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: 750;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -910,7 +910,7 @@ input::placeholder {
 
 .contribution-card-encouragement {
 	color: var(--mint);
-	font-size: 13px;
+	font-size: 14px;
 }
 
 .request-labels {
@@ -928,7 +928,7 @@ input::placeholder {
 	padding: 0 8px;
 	border: 1px solid var(--line);
 	border-radius: 999px;
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: 650;
 }
 
@@ -976,13 +976,13 @@ input::placeholder {
 
 .empty-state h2,
 .empty-state h1 {
-	font-size: 17px;
+	font-size: 18px;
 }
 
 .empty-state p {
 	max-width: 360px;
 	color: var(--muted);
-	font-size: 14px;
+	font-size: 15px;
 	line-height: 1.45;
 	text-wrap: balance;
 }
@@ -994,7 +994,7 @@ input::placeholder {
 	background: none;
 	color: var(--mint);
 	font: inherit;
-	font-size: 14px;
+	font-size: 15px;
 	font-weight: 650;
 	cursor: pointer;
 }
@@ -1005,7 +1005,7 @@ input::placeholder {
 	align-items: center;
 	gap: 7px;
 	color: var(--muted);
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .back-link:hover {
@@ -1053,7 +1053,7 @@ input::placeholder {
 }
 
 .profile-preview strong {
-	font-size: 16px;
+	font-size: 17px;
 }
 
 .profile-photo-row {
@@ -1065,12 +1065,12 @@ input::placeholder {
 
 .profile-photo-note {
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .profile-preview-label {
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .profile-choices {
@@ -1095,7 +1095,7 @@ input::placeholder {
 	border: 1px solid var(--line);
 	border-radius: 8px;
 	color: var(--text);
-	font-size: 13px;
+	font-size: 14px;
 	cursor: pointer;
 	transition: border-color 140ms ease, background 140ms ease;
 }
@@ -1122,7 +1122,7 @@ input::placeholder {
 	grid-column: 2;
 	overflow: hidden;
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
@@ -1140,7 +1140,7 @@ input::placeholder {
 	align-items: center;
 	gap: 5px;
 	color: var(--mint);
-	font-size: 12px;
+	font-size: 13px;
 }
 
 @media (max-width: 560px) {
@@ -1152,7 +1152,7 @@ input::placeholder {
 .form-label {
 	margin-top: 6px;
 	color: #d8e6de;
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 700;
 }
 
@@ -1165,7 +1165,7 @@ input::placeholder {
 	border-radius: 0;
 	background: transparent;
 	color: var(--text);
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .form-control:focus {
@@ -1209,7 +1209,7 @@ input::placeholder {
 	padding: 0;
 	border: 0;
 	background: transparent;
-	font-size: 15px;
+	font-size: 16px;
 	line-height: 1.65;
 	resize: none;
 }
@@ -1222,14 +1222,14 @@ input::placeholder {
 /* Feedback heading: light weight and soft color so the faces stand out. */
 .feedback-title {
 	color: #d9e6df;
-	font-size: clamp(24px, 4vw, 30px);
+	font-size: clamp(26px, 4vw, 32px);
 	font-weight: 400;
 	letter-spacing: -0.01em;
 }
 
 .feedback-question {
 	color: #a9bab1;
-	font-size: clamp(17px, 3vw, 21px);
+	font-size: clamp(18px, 3vw, 23px);
 	font-weight: 300;
 }
 
@@ -1244,7 +1244,7 @@ input::placeholder {
 	/* A rounded tile, like the app's cards and buttons (scaled up for its size). */
 	width: clamp(48px, 13vw, 68px);
 	border-radius: 12px;
-	font-size: clamp(24px, 6vw, 32px);
+	font-size: clamp(26px, 6vw, 35px);
 	line-height: 1;
 	cursor: pointer;
 }
@@ -1267,7 +1267,7 @@ input::placeholder {
 
 .feedback-mood-label {
 	color: var(--muted);
-	font-size: 13px;
+	font-size: 14px;
 	font-weight: 600;
 	letter-spacing: 0.01em;
 	transition: color 150ms ease;
@@ -1298,7 +1298,7 @@ input::placeholder {
 	border: 0;
 	background: transparent;
 	color: var(--text);
-	font-size: 16px;
+	font-size: 17px;
 	overflow-y: auto;
 	outline: 0;
 	resize: none;
@@ -1318,23 +1318,6 @@ input::placeholder {
 
 .feedback-message-frame:focus-within {
 	box-shadow: 0 0 0 1px var(--focus-line), var(--focus-glow);
-}
-
-.feedback-image-button {
-	display: grid;
-	width: 32px;
-	height: 32px;
-	place-items: center;
-	padding: 0;
-	border: 0;
-	border-radius: 8px;
-	background: rgba(139, 224, 191, 0.1);
-	color: var(--mint);
-	cursor: pointer;
-}
-
-.feedback-image-button:hover {
-	background: rgba(139, 224, 191, 0.18);
 }
 
 .feedback-message::placeholder {
@@ -1378,7 +1361,7 @@ input::placeholder {
 	outline: 0;
 	background: transparent;
 	color: var(--text);
-	font-size: 12px;
+	font-size: 13px;
 	/* Text that does not fit, like the placeholder on phones, ends in "…" instead of a cut word. */
 	text-overflow: ellipsis;
 }
@@ -1423,13 +1406,13 @@ input::placeholder {
 	color: #dce8e1;
 	text-align: left;
 	cursor: pointer;
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .course-picker-option strong {
 	flex: 0 0 auto;
 	color: var(--mint);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .course-picker-option span {
@@ -1438,7 +1421,7 @@ input::placeholder {
 	color: #b6c7bd;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .course-picker-option:hover,
@@ -1453,7 +1436,7 @@ input::placeholder {
 .course-picker-empty {
 	padding: 10px;
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .feed-course-picker {
@@ -1477,7 +1460,7 @@ input::placeholder {
 }
 
 .ask-course-picker .course-picker-input {
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .ask-course-picker .course-picker-icon,
@@ -1520,7 +1503,7 @@ input::placeholder {
 	gap: 12px;
 	padding: 0 4px;
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .attachment-image {
@@ -1534,7 +1517,7 @@ input::placeholder {
 	max-width: 220px;
 	overflow: hidden;
 	color: var(--muted);
-	font-size: 10px;
+	font-size: 11px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
@@ -1558,7 +1541,7 @@ input::placeholder {
 
 .form-error {
 	color: var(--coral);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .thread-screen {
@@ -1583,7 +1566,7 @@ input::placeholder {
 
 .thread-header h1 {
 	margin-top: 14px;
-	font-size: 22px;
+	font-size: 24px;
 	line-height: 1.35;
 }
 
@@ -1592,7 +1575,7 @@ input::placeholder {
 	margin-top: 12px;
 	max-width: 72ch;
 	color: #c2cec7;
-	font-size: 13px;
+	font-size: 14px;
 	line-height: 1.75;
 	white-space: pre-wrap;
 }
@@ -1614,7 +1597,7 @@ input::placeholder {
 	gap: 9px;
 	margin-top: 18px;
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .thread-actions {
@@ -1629,7 +1612,7 @@ input::placeholder {
 
 .inline-note {
 	color: var(--amber);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .replies-section {
@@ -1648,7 +1631,7 @@ input::placeholder {
 }
 
 .section-heading-row h2 {
-	font-size: 15px;
+	font-size: 16px;
 	font-weight: 700;
 }
 
@@ -1754,12 +1737,12 @@ input::placeholder {
 }
 
 .reply-byline strong {
-	font-size: 14px;
+	font-size: 15px;
 }
 
 .reply-byline time {
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 /* The reply the asker marked as helpful, in the course-tag pill style. */
@@ -1773,7 +1756,7 @@ input::placeholder {
 	margin-top: 0;
 	padding: 0 4px;
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 /* A reply's text sits in a bubble like chat: a dark surface for others, mint for your own. */
@@ -1787,7 +1770,7 @@ input::placeholder {
 	border-radius: 4px 12px 12px 12px;
 	background-color: rgba(255, 255, 255, 0.04);
 	color: #f4f4f5;
-	font-size: 14px;
+	font-size: 15px;
 	line-height: 1.65;
 	white-space: pre-wrap;
 }
@@ -1836,7 +1819,7 @@ input::placeholder {
 	align-items: center;
 	gap: 6px;
 	color: var(--muted);
-	font-size: 13px;
+	font-size: 14px;
 	font-style: italic;
 }
 
@@ -1863,7 +1846,7 @@ input::placeholder {
 	background: none;
 	color: var(--muted);
 	cursor: pointer;
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 650;
 }
 
@@ -1901,7 +1884,7 @@ input::placeholder {
 /* Small info (times, dates, counts, hints, meta lines) is one size everywhere: 11px, muted. */
 .composer-hint {
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .sound-note {
@@ -1919,7 +1902,7 @@ input::placeholder {
 	border-radius: 4px;
 	background: rgba(255, 255, 255, 0.08);
 	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-	font-size: 10px;
+	font-size: 11px;
 }
 
 .reply-quote-close {
@@ -1951,7 +1934,7 @@ input::placeholder {
 	gap: 6px;
 	min-width: 0;
 	color: var(--muted);
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .comment-composer-quote strong {
@@ -1992,7 +1975,7 @@ input::placeholder {
 	outline: 0;
 	background: transparent;
 	color: var(--text);
-	font-size: 13px;
+	font-size: 14px;
 	line-height: 1.45;
 	overflow-y: auto;
 	resize: none;
@@ -2019,7 +2002,7 @@ input::placeholder {
 	outline: 0;
 	background: transparent;
 	color: var(--text);
-	font-size: 14px;
+	font-size: 15px;
 	line-height: 1.45;
 	overflow-y: auto;
 	resize: none;
@@ -2033,7 +2016,7 @@ input::placeholder {
 	background: rgba(2, 44, 34, 0.6);
 	color: #a7f3d0;
 	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .thread-empty {
@@ -2045,7 +2028,7 @@ input::placeholder {
 	border-radius: 8px;
 	background: rgba(255, 255, 255, 0.025);
 	color: var(--muted);
-	font-size: 13px;
+	font-size: 14px;
 }
 
 /* The reply box uses the Ask box's card: same border, corners, surface and focus glow. */
@@ -2070,7 +2053,7 @@ input::placeholder {
 	outline: 0;
 	background: transparent;
 	color: var(--text);
-	font-size: 12px;
+	font-size: 13px;
 	resize: vertical;
 }
 
@@ -2080,7 +2063,7 @@ input::placeholder {
 	max-height: 240px;
 	field-sizing: content;
 	padding: 2px 2px 0;
-	font-size: 14px;
+	font-size: 15px;
 	line-height: 1.6;
 	resize: none;
 }
@@ -2091,7 +2074,7 @@ input::placeholder {
 	justify-content: space-between;
 	gap: 12px;
 	color: var(--muted);
-	font-size: 10px;
+	font-size: 11px;
 }
 
 .resolved-note {
@@ -2100,7 +2083,7 @@ input::placeholder {
 	gap: 7px;
 	margin-top: 18px;
 	color: var(--mint);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 /* The chat fills the window like a messaging app: messages scroll, the box stays at the bottom. */
@@ -2125,12 +2108,12 @@ input::placeholder {
 }
 
 .conversation-person h1 {
-	font-size: 13px;
+	font-size: 14px;
 }
 
 .conversation-person p {
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .linked-request-note {
@@ -2140,7 +2123,7 @@ input::placeholder {
 	padding: 9px 18px;
 	border-bottom: 1px solid var(--line);
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .linked-request-note svg {
@@ -2187,7 +2170,7 @@ input::placeholder {
 	border-radius: 999px;
 	background: rgba(255, 255, 255, 0.05);
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 600;
 }
 
@@ -2249,7 +2232,7 @@ input::placeholder {
 	}
 
 	.chats-heading h1 {
-		font-size: 17px;
+		font-size: 18px;
 	}
 
 	.chats-list {
@@ -2440,7 +2423,7 @@ input::placeholder {
 	border: 0;
 	border-radius: 8px;
 	background: transparent;
-	font-size: 19px;
+	font-size: 21px;
 	cursor: pointer;
 	transition: transform 0.12s ease, background 0.12s ease;
 }
@@ -2469,7 +2452,7 @@ input::placeholder {
 	border: 0;
 	border-radius: 8px;
 	background: transparent;
-	font-size: 19px;
+	font-size: 21px;
 	cursor: pointer;
 	transition: transform 0.12s ease, background 0.12s ease;
 }
@@ -2516,7 +2499,7 @@ input::placeholder {
 	border: 0;
 	background: transparent;
 	color: var(--muted);
-	font-size: 13px;
+	font-size: 14px;
 	font-weight: 650;
 	line-height: 1.4;
 	cursor: pointer;
@@ -2534,7 +2517,7 @@ input::placeholder {
 }
 
 .reaction-count {
-	font-size: 11px;
+	font-size: 12px;
 	font-variant-numeric: tabular-nums;
 	animation: count-pop 260ms ease;
 }
@@ -2558,7 +2541,7 @@ input::placeholder {
 
 .message-author {
 	color: var(--muted);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 /* Snug, evenly padded bubble so one line of text sits centered. */
@@ -2569,7 +2552,7 @@ input::placeholder {
 	border-radius: 12px 12px 12px 4px;
 	background-color: rgba(255, 255, 255, 0.04);
 	color: #f4f4f5;
-	font-size: 12px;
+	font-size: 13px;
 	line-height: 1.6;
 	white-space: pre-wrap;
 }
@@ -2583,7 +2566,7 @@ input::placeholder {
 	border-radius: 12px 12px 12px 4px;
 	background-color: rgba(255, 255, 255, 0.04);
 	color: #f4f4f5;
-	font-size: 10px;
+	font-size: 11px;
 }
 
 .is-own .voice-note-bubble {
@@ -2612,7 +2595,7 @@ input::placeholder {
 	justify-items: center;
 	gap: 8px;
 	color: var(--muted);
-	font-size: 13px;
+	font-size: 14px;
 	text-align: center;
 }
 
@@ -2663,7 +2646,7 @@ input::placeholder {
 	background: transparent;
 	color: var(--text);
 	cursor: pointer;
-	font-size: 13px;
+	font-size: 14px;
 	text-align: left;
 }
 
@@ -2678,7 +2661,7 @@ input::placeholder {
 .message-menu-title {
 	padding: 6px 10px 4px;
 	color: var(--muted);
-	font-size: 12px;
+	font-size: 13px;
 }
 
 /* A deleted message keeps its place as a quiet, italic note. */
@@ -2709,7 +2692,7 @@ input::placeholder {
 	display: grid;
 	min-width: 0;
 	flex: 1;
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .chat-editing-copy span {
@@ -2788,7 +2771,7 @@ input::placeholder {
 .recording-time {
 	flex: 1;
 	color: var(--text);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 /* Flat glass: see-through tints with only a light blur and a hairline edge (no sheen or shadow).
@@ -2828,7 +2811,7 @@ input::placeholder {
 	justify-content: center;
 	gap: 12px;
 	color: var(--muted);
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .route-loading {
@@ -2836,7 +2819,7 @@ input::placeholder {
 	display: grid;
 	place-items: center;
 	color: var(--muted);
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .mobile-nav {
@@ -2900,7 +2883,7 @@ input::placeholder {
 		justify-items: center;
 		gap: 3px;
 		color: var(--muted);
-		font-size: 9px;
+		font-size: 10px;
 	}
 
 	.mobile-nav-link.is-active {
@@ -2946,7 +2929,7 @@ input::placeholder {
 	}
 
 	.page-heading h1 {
-		font-size: 25px;
+		font-size: 27px;
 	}
 
 	.screen-stack {
@@ -2992,7 +2975,7 @@ input::placeholder {
 	}
 
 	.thread-header h1 {
-		font-size: 18px;
+		font-size: 19px;
 	}
 
 	.thread-actions {
@@ -3000,7 +2983,7 @@ input::placeholder {
 	}
 
 	.thread-actions .button {
-		font-size: 10px;
+		font-size: 11px;
 	}
 
 	.conversation-header {
