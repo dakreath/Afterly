@@ -2,6 +2,8 @@
 
 **Course help, after hours.** Afterly is peer course help for the hours after class: when office hours end and TAs and tutors are offline, classmates who know the material are still up studying, and one question can bring them together.
 
+**Live demo:** [afterly-three.vercel.app](https://afterly-three.vercel.app)
+
 ## Why
 
 A student stuck at night shouldn't have to wait until morning. Afterly helps them make progress before the next day breaks.

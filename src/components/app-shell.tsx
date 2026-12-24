@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
-import { ArrowLeftRight, Bell, GraduationCap, HeartHandshake, Megaphone, MessageCircle, MessagesSquare, Plus } from "lucide-react";
+import { Bell, GraduationCap, HeartHandshake, Megaphone, MessageCircle, MessagesSquare, Plus } from "lucide-react";
 import { useDemo } from "@/components/demo-provider";
 import { Avatar } from "@/components/ui/avatar";
 import { displayName } from "@/lib/names";
@@ -38,7 +38,6 @@ function AppShellContent({ children }: { children: ReactNode }) {
     seenRef.current = { userId: currentUser.id, count: unreadCount };
     if (seen?.userId === currentUser.id && unreadCount > seen.count) playIncomingSound();
   }, [ready, currentUser.id, unreadCount]);
-  const isAuthPage = pathname === "/join" || pathname === "/signin";
 
   if (!ready) {
     return (
@@ -47,10 +46,6 @@ function AppShellContent({ children }: { children: ReactNode }) {
         <span>Loading Afterly</span>
       </div>
     );
-  }
-
-  if (isAuthPage) {
-    return <main className="auth-layout">{children}</main>;
   }
 
   return (
@@ -94,9 +89,6 @@ function AppShellContent({ children }: { children: ReactNode }) {
               <strong>{displayName(currentUser)}</strong>
               <span>Demo account</span>
             </span>
-          </Link>
-          <Link aria-label="Switch demo account" className="sidebar-switch" href="/signin" title="Switch demo account">
-            <ArrowLeftRight size={16} strokeWidth={1.8} />
           </Link>
         </div>
       </aside>

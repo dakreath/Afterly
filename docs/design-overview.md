@@ -66,7 +66,7 @@ Students regularly hit academic blockers in the evening and before deadlines. At
 
 ## 5. User experience
 
-- **Screens:** Requests (where students land), Ask, a request thread, Students, Chats, Notifications, Contributions, Profile and Feedback, plus Join and Sign in.
+- **Screens:** Requests (where students land), Ask, a request thread, Students, Chats, Notifications, Contributions, Profile and Feedback.
 - **Students:** classmates who offered to help list their courses on Profile and appear on Students (never when anonymous). "Ask for help" opens Ask with that course chosen, so questions stay public.
 - **Simple on purpose:** few screens and few choices, so a stuck student loses no time. Labels and instructions are brief.
 - **Layout:** a side menu on desktop; on phones, a top bar and a five-item bottom bar. On desktop, My chats shows the chat list beside the open chat, like a messaging app. Every page fits phones down to 320px wide.
@@ -83,7 +83,7 @@ Students regularly hit academic blockers in the evening and before deadlines. At
 - **Ready to grow:** courses are stored as data, and lists are designed for pagination.
 
 ### Demo-only behavior
-- Join and Sign in use sample accounts; no real accounts are created.
+- The prototype opens as a sample account; no real accounts are created.
 - Changes live in the browser and reset on refresh; students do not see each other's posts.
 - A sample classmate answers automatically a few seconds after you post or message, so notifications can be tried.
 - Feedback is not sent anywhere, and the page says so.

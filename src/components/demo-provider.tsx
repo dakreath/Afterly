@@ -23,9 +23,6 @@ interface DemoContextValue {
   ready: boolean;
   currentUser: Student;
   unreadCount: number;
-  signIn: (email: string) => boolean;
-  join: (name: string, email: string) => boolean;
-  signOut: () => void;
   updateProfile: (profile: Pick<Student, "name" | "nickname" | "showNameAs" | "photo" | "helpCourseIds">) => void;
   addRequest: (courseId: string, question: string, attachment?: ImageAttachment) => string;
   addReply: (requestId: string, body: string, parentId?: string, image?: ImageAttachment) => void;
@@ -91,31 +88,6 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const unreadCount = state.notifications.filter(
     (notification) => notification.recipientId === currentUser.id && !notification.read,
   ).length;
-
-  function signIn(email: string) {
-    const student = state.students.find(
-      (candidate) => candidate.email.toLowerCase() === email.trim().toLowerCase(),
-    );
-    if (!student) return false;
-    setState((previous) => ({ ...previous, currentUserId: student.id }));
-    return true;
-  }
-
-  function join(name: string, email: string) {
-    const cleanEmail = email.trim().toLowerCase();
-    if (state.students.some((student) => student.email.toLowerCase() === cleanEmail)) return false;
-    const student: Student = { id: makeId("student"), name: name.trim(), email: cleanEmail };
-    setState((previous) => ({
-      ...previous,
-      students: [...previous.students, student],
-      currentUserId: student.id,
-    }));
-    return true;
-  }
-
-  function signOut() {
-    setState((previous) => ({ ...previous, currentUserId: "maya" }));
-  }
 
   /** Your own profile: full name, nickname, how your name appears, and the courses you can help with. */
   function updateProfile(profile: Pick<Student, "name" | "nickname" | "showNameAs" | "photo" | "helpCourseIds">) {
@@ -464,9 +436,6 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     ready,
     currentUser,
     unreadCount,
-    signIn,
-    join,
-    signOut,
     updateProfile,
     addRequest,
     addReply,

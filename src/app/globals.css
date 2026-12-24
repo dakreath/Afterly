@@ -75,13 +75,6 @@ html {
 	scrollbar-gutter: stable;
 }
 
-/* The page never rubber-bands past its top or bottom on trackpads and phones, so the frame
-   stays put. (This also turns off pull-to-refresh on phone browsers.) */
-html,
-body {
-	overscroll-behavior: none;
-}
-
 body {
 	background:
 		radial-gradient(65rem 34rem at 10% -18%, rgba(30, 95, 67, 0.18), transparent 64%),
@@ -160,9 +153,11 @@ textarea,
 	overscroll-behavior: contain;
 }
 
+/* 1px taller than the screen so even short pages count as scrollable: Chrome only bounces
+   a page that can scroll. */
 .app-frame {
 	display: flex;
-	min-height: 100dvh;
+	min-height: calc(100dvh + 1px);
 }
 
 .sidebar {
@@ -178,8 +173,7 @@ textarea,
 	background: rgba(15, 23, 20, 0.92);
 }
 
-.brand-lockup,
-.auth-brand {
+.brand-lockup {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
@@ -200,8 +194,7 @@ textarea,
 	font-weight: 800;
 }
 
-.brand-name,
-.auth-brand > span:last-child {
+.brand-name {
 	font-family: var(--font-heading);
 	font-size: 20px;
 	font-weight: 750;
@@ -428,23 +421,6 @@ textarea,
 	white-space: nowrap;
 }
 
-/* Switch account: a small icon button, same as the top-bar icons. */
-.sidebar-switch {
-	display: grid;
-	width: 32px;
-	height: 32px;
-	flex: 0 0 auto;
-	place-items: center;
-	border-radius: 8px;
-	color: var(--muted);
-	transition: background 140ms ease, color 140ms ease;
-}
-
-.sidebar-switch:hover {
-	background: rgba(139, 224, 191, 0.08);
-	color: var(--mint);
-}
-
 .sidebar-profile:hover {
 	background: rgba(139, 224, 191, 0.05);
 }
@@ -555,8 +531,7 @@ textarea,
 	text-transform: uppercase;
 }
 
-.page-heading h1,
-.auth-panel h1 {
+.page-heading h1 {
 	font-size: 29px;
 	font-weight: 750;
 	line-height: 1.2;
@@ -2846,120 +2821,6 @@ input::placeholder {
 	flex: 0 0 auto;
 }
 
-.auth-layout {
-	display: grid;
-	min-height: 100dvh;
-	place-items: center;
-	padding: 32px 18px;
-}
-
-.auth-panel {
-	width: min(100%, 420px);
-	padding: 25px;
-	border: 1px solid var(--line-strong);
-	border-radius: 12px;
-	background: rgba(17, 26, 23, 0.9);
-	box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
-}
-
-.auth-back {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	color: var(--muted);
-	font-size: 11px;
-}
-
-.auth-brand {
-	display: flex;
-	margin: 27px 0 24px;
-}
-
-.auth-panel h1 {
-	margin-bottom: 8px;
-	font-size: 25px;
-}
-
-.auth-description {
-	color: var(--muted);
-	font-size: 12px;
-}
-
-.auth-form {
-	display: grid;
-	gap: 8px;
-	margin-top: 21px;
-}
-
-.sample-account-list {
-	display: grid;
-	gap: 8px;
-	margin: 3px 0 5px;
-	color: var(--muted);
-	font-size: 10px;
-}
-
-.sample-account-buttons {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 6px;
-}
-
-.sample-account-buttons button {
-	min-height: 28px;
-	padding: 0 9px;
-	border: 1px solid var(--line-strong);
-	border-radius: 8px;
-	background: transparent;
-	color: #d0e0d6;
-	cursor: pointer;
-	font-size: 10px;
-}
-
-.sample-account-buttons button:hover {
-	border-color: var(--mint);
-	color: var(--mint);
-}
-
-.sample-account-list small {
-	color: #84988d;
-	font-size: 9px;
-}
-
-/* Fits its text like every other button, instead of stretching across the card. */
-.auth-submit {
-	justify-self: start;
-	margin-top: 8px;
-}
-
-.auth-switch {
-	margin-top: 18px;
-	color: var(--muted);
-	font-size: 11px;
-	text-align: center;
-}
-
-.auth-switch a {
-	color: var(--mint);
-	font-weight: 650;
-}
-
-.auth-campus {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 6px;
-	margin-top: 21px;
-	padding-top: 14px;
-	border-top: 1px solid var(--line);
-	color: var(--muted);
-	font-size: 10px;
-}
-
-.auth-campus svg {
-	color: var(--mint);
-}
-
 .boot-screen {
 	display: flex;
 	min-height: 100dvh;
@@ -3152,14 +3013,6 @@ input::placeholder {
 
 	.conversation-messages {
 		padding: 17px 12px;
-	}
-
-	.auth-panel {
-		padding: 21px 17px;
-	}
-
-	.auth-panel h1 {
-		font-size: 22px;
 	}
 }
 
