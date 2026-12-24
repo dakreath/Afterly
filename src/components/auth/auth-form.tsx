@@ -42,8 +42,8 @@ export function AuthForm({ mode }: { mode: "join" | "signin" }) {
         <ArrowLeft size={15} /> Back to Requests
       </Link>
       <div className="auth-brand">
-        <span className="brand-mark">O</span>
-        <span>Openhour</span>
+        <span className="brand-mark">A</span>
+        <span>Afterly</span>
       </div>
       <p className="eyebrow">Peer course help</p>
       <h1>{isJoin ? "Join the discussion" : "Welcome back"}</h1>
@@ -85,7 +85,7 @@ export function AuthForm({ mode }: { mode: "join" | "signin" }) {
         </Button>
       </form>
       <p className="auth-switch">
-        {isJoin ? "Already have a demo profile?" : "New to Openhour?"}{" "}
+        {isJoin ? "Already have a demo profile?" : "New to Afterly?"}{" "}
         <Link href={isJoin ? "/signin" : "/join"}>{isJoin ? "Sign in" : "Join"}</Link>
       </p>
       <div className="auth-campus"><GraduationCap size={14} /> Student prototype</div>

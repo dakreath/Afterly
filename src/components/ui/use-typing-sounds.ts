@@ -5,7 +5,7 @@ import { useEffect, useState, type KeyboardEvent } from "react";
 // One audio player for the whole tab, so the send chime keeps playing after the page changes.
 let sharedAudio: AudioContext | null = null;
 
-const soundsKey = "openhour-chat-sounds";
+const soundsKey = "afterly-chat-sounds";
 type TypingSounds = { typing: boolean; send: boolean };
 
 /** Sound choices are remembered on this device; both are on until turned off. */

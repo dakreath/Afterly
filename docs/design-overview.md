@@ -1,6 +1,6 @@
-# Openhour: Design Overview
+# Afterly: Design Overview
 
-A short overview of Openhour: the problem, how the product works, and where it stands.
+A short overview of Afterly: the problem, how the product works, and where it stands.
 
 **Author:** Dak Ngueny
 
@@ -10,11 +10,11 @@ A short overview of Openhour: the problem, how the product works, and where it s
 
 When classes end and TAs, professors and tutors are no longer available, academic challenges don't stop. For some students, the toughest problems come late at night, with another problem set waiting the next day.
 
-**Openhour connects them with fellow students willing to help, so they can make progress before tomorrow brings another challenge.**
+**Afterly connects them with fellow students willing to help, so they can make progress before tomorrow brings another challenge.**
 
-Openhour is a peer course-help app for McGill students, built for the hours when other help is closed. A student who is stuck asks a course question in seconds. Every signed-in student can see it and reply in its public thread. If the texts are not enough, the asker continues privately with a helper in a chat linked to the question.
+Afterly is a peer course-help app for McGill students, built for the hours when other help is closed. A student who is stuck asks a course question in seconds. Every signed-in student can see it and reply in its public thread. If the texts are not enough, the asker continues privately with a helper in a chat linked to the question.
 
-The product principle is **automate the coordination, not the human help**: Openhour removes the cost of finding an available peer, and leaves the teaching itself to people.
+The product principle is **automate the coordination, not the human help**: Afterly removes the cost of finding an available peer, and leaves the teaching itself to people.
 
 **Status:** a front-end prototype with sample data. There is no backend yet.
 
@@ -24,7 +24,7 @@ The product principle is **automate the coordination, not the human help**: Open
 
 Students regularly hit academic blockers in the evening and before deadlines. At those times TAs and instructors are unavailable, friends have left, and AI tools often fail on non-trivial problems. Meanwhile, capable classmates are often studying at the same hour. There is no reliable way to find **who can help, now, with this course**.
 
-| Alternative | Gap Openhour addresses |
+| Alternative | Gap Afterly addresses |
 |---|---|
 | Course Discord servers, Reddit | Scattered and noisy; no easy way to move from an answer to one-on-one help |
 | Office hours and tutoring | Scheduled in advance; closed in the evening |
@@ -71,7 +71,7 @@ Students regularly hit academic blockers in the evening and before deadlines. At
 - **Simple on purpose:** few screens and few choices, so a stuck student loses no time. Labels and instructions are brief.
 - **Layout:** a side menu on desktop; on phones, a top bar and a five-item bottom bar. On desktop, My chats shows the chat list beside the open chat, like a messaging app. Every page fits phones down to 320px wide.
 - **Visual design:** dark theme with mint accents, Plus Jakarta Sans headings and Inter text. One shared set of buttons, fields, cards and text sizes on every screen.
-- **Neutral wording:** inside the app, Openhour says "students" and "Peer course help" and never names McGill, so it does not suggest an official tie to the university.
+- **Neutral wording:** inside the app, Afterly says "students" and "Peer course help" and never names McGill, so it does not suggest an official tie to the university.
 
 ---
 
@@ -121,4 +121,4 @@ Students regularly hit academic blockers in the evening and before deadlines. At
 
 ---
 
-<sub>Openhour is an independent student project and is not affiliated with or endorsed by McGill University.</sub>
+<sub>Afterly is an independent student project and is not affiliated with or endorsed by McGill University.</sub>

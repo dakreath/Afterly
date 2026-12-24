@@ -42,9 +42,9 @@ function AppShellContent({ children }: { children: ReactNode }) {
 
   if (!ready) {
     return (
-      <div className="boot-screen" aria-label="Loading Openhour">
-        <span className="brand-mark">O</span>
-        <span>Loading Openhour</span>
+      <div className="boot-screen" aria-label="Loading Afterly">
+        <span className="brand-mark">A</span>
+        <span>Loading Afterly</span>
       </div>
     );
   }
@@ -56,9 +56,9 @@ function AppShellContent({ children }: { children: ReactNode }) {
   return (
     <div className="app-frame">
       <aside className="sidebar">
-        <Link className="brand-lockup" href="/" aria-label="Openhour Requests">
-          <span className="brand-mark">O</span>
-          <span className="brand-name">Openhour</span>
+        <Link className="brand-lockup" href="/" aria-label="Afterly Requests">
+          <span className="brand-mark">A</span>
+          <span className="brand-name">Afterly</span>
         </Link>
         <nav className="side-nav" aria-label="Main navigation">
           {navigation.map(({ href, label, icon: Icon }) => {
@@ -167,7 +167,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={<div className="boot-screen">Loading Openhour</div>}>
+    <Suspense fallback={<div className="boot-screen">Loading Afterly</div>}>
       <AppShellContent>{children}</AppShellContent>
     </Suspense>
   );

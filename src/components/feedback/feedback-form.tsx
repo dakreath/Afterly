@@ -41,14 +41,14 @@ export function FeedbackForm() {
         <div className="empty-state">
           <span className="empty-icon"><Check size={20} /></span>
           <h2>Thanks for the feedback</h2>
-          <p>It helps shape Openhour for every student.</p>
+          <p>It helps shape Afterly for every student.</p>
           <button className="text-link" onClick={() => setSent(false)} type="button">Send more</button>
         </div>
       ) : (
         <section className="feedback-panel mx-auto grid w-full max-w-[680px] gap-7 rounded-[28px] border border-[var(--line-strong)] bg-[linear-gradient(145deg,#17251f,#141b1e)] px-5 py-7 shadow-[0_24px_64px_rgba(0,0,0,0.24)] sm:gap-8 sm:px-10 sm:py-10">
           <header className="grid justify-items-center gap-2 text-center">
             <h1 className="feedback-title">We&apos;d love to hear from you!</h1>
-            <p className="feedback-question">How is your experience with Openhour?</p>
+            <p className="feedback-question">How is your experience with Afterly?</p>
           </header>
 
           <div aria-label="Choose your experience rating" className="flex justify-center gap-3 sm:gap-5" role="group">

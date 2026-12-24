@@ -15,7 +15,6 @@ import { ReactionChips, ReactionPicker } from "@/components/ui/reactions";
 import { RichText } from "@/components/ui/rich-text";
 import { SendButton } from "@/components/ui/send-button";
 import { useTypingSounds } from "@/components/ui/use-typing-sounds";
-import { replyCount } from "@/lib/replies";
 import { readImageFile } from "@/lib/read-image";
 import type { ImageAttachment, PublicReply } from "@/lib/types";
 
@@ -401,7 +400,6 @@ export function RequestThread({ requestId }: { requestId: string }) {
         <section className="replies-section" aria-labelledby="replies-heading">
           <div className="section-heading-row">
             <h2 id="replies-heading">Replies</h2>
-            <span className="section-count">{replyCount(request.replies)}</span>
           </div>
           {request.replies.length ? (
             <div className="reply-list">

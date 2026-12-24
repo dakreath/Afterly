@@ -1,10 +1,10 @@
-# Openhour
+# Afterly
 
-Peer course help for students, when classes end and other help is closed.
+**Course help, after hours.** Afterly is peer course help for the hours after class: when office hours end and TAs and tutors are offline, classmates who know the material are still up studying, and one question can bring them together.
 
 ## Why
 
-Students often get stuck on coursework late at night, when TAs, professors and tutors are unavailable. Classmates who know the material are often studying at the same hour. Openhour connects the two, so a stuck student can make progress before the next day.
+A student stuck at night shouldn't have to wait until morning. Afterly helps them make progress before the next day.
 
 ## How it works
 
@@ -19,7 +19,7 @@ Students can also:
 - see a private count of the help they've given
 - choose how classmates see their name, including anonymously
 
-Openhour works on phones and desktop. On desktop, My chats shows the chat list beside the open chat, like a messaging app.
+Afterly works on phones and desktop. On desktop, My chats shows the chat list beside the open chat, like a messaging app.
 
 ## Status
 

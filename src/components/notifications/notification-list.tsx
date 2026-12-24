@@ -80,10 +80,10 @@ export function NotificationList() {
                 onClick={() => markNotificationsRead(group.map((entry) => entry.id))}
                 style={{ "--i": index } as CSSProperties}
               >
-                <Avatar name={actor ? displayName(actor) : "Openhour"} photo={actor?.photo} />
+                <Avatar name={actor ? displayName(actor) : "Afterly"} photo={actor?.photo} />
                 <span className="surface-row-copy">
                   <span className="surface-row-top">
-                    <strong>{actor?.id === currentUser.id ? "You" : actor ? displayName(actor) : "Openhour"}</strong>
+                    <strong>{actor?.id === currentUser.id ? "You" : actor ? displayName(actor) : "Afterly"}</strong>
                     <span className="surface-row-when">
                       <time>{formatListTime(item.createdAt)}</time>
                       {!item.read ? <span className="unread-dot" aria-label="Unread" /> : null}

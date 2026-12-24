@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-	title: "Openhour · Peer course help",
+	title: "Afterly · Peer course help",
 	description: "Ask course questions and help students work through them.",
 };
 

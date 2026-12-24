@@ -75,6 +75,13 @@ html {
 	scrollbar-gutter: stable;
 }
 
+/* The page never rubber-bands past its top or bottom on trackpads and phones, so the frame
+   stays put. (This also turns off pull-to-refresh on phone browsers.) */
+html,
+body {
+	overscroll-behavior: none;
+}
+
 body {
 	background:
 		radial-gradient(65rem 34rem at 10% -18%, rgba(30, 95, 67, 0.18), transparent 64%),
@@ -143,15 +150,19 @@ h3 {
 	border: 0;
 }
 
+/* Scrolling inside a box (a list, the chat, a text box) stays in that box: reaching its end
+   never hands the scroll to the page, so the page behind it does not move. */
+textarea,
+.course-picker-options,
+.conversation-messages,
+.chats-list,
+.feedback-message {
+	overscroll-behavior: contain;
+}
+
 .app-frame {
 	display: flex;
 	min-height: 100dvh;
-}
-
-/* A little room to move: every page is slightly taller than the screen, so it always scrolls a
-   touch (like Ed Discussion). An open chat stays fixed so its message box does not shift. */
-.app-frame:not(:has(.conversation-panel)) {
-	min-height: calc(100dvh + 40px);
 }
 
 .sidebar {
@@ -698,9 +709,37 @@ input::placeholder {
 	color: var(--mint);
 }
 
+/* The filters stack by the space the list really has (screen minus sidebar), not the screen
+   width, so tablets with the sidebar get the stacked layout too. */
 .feed-stack {
 	display: grid;
 	gap: 14px;
+	container-type: inline-size;
+}
+
+/* Narrow lists: search on its own row, then the course filter and the status switch. */
+@container (max-width: 640px) {
+	.feed-toolbar {
+		display: grid;
+		grid-template-columns: 1fr auto;
+	}
+
+	.feed-toolbar .search-field {
+		grid-column: 1 / -1;
+	}
+
+	.feed-toolbar .feed-course-picker {
+		width: 100%;
+		flex-basis: auto;
+	}
+
+	.feed-toolbar .segmented-control {
+		justify-self: end;
+	}
+
+	.feed-toolbar .segment {
+		padding: 0 8px;
+	}
 }
 
 .feed-summary {
@@ -1205,21 +1244,6 @@ input::placeholder {
 	outline: 0;
 }
 
-.feedback-composer {
-	min-height: 0;
-	grid-template-rows: auto auto;
-	gap: 8px;
-	padding: 12px;
-	border-radius: 12px;
-}
-
-.feedback-composer-text {
-	min-height: 48px;
-	max-height: 200px;
-	overflow-y: auto;
-	resize: none;
-}
-
 /* Feedback heading: light weight and soft color so the faces stand out. */
 .feedback-title {
 	color: #d9e6df;
@@ -1651,11 +1675,6 @@ input::placeholder {
 .section-heading-row h2 {
 	font-size: 15px;
 	font-weight: 700;
-}
-
-.section-count {
-	color: var(--muted);
-	font-size: 11px;
 }
 
 .reply-list {
@@ -2217,10 +2236,6 @@ input::placeholder {
 /* Wide screens: the list on the left, the open chat on the right, in one panel fitted to the
    window. Each side scrolls on its own; the chat header and message box stay in place. */
 @media (min-width: 1024px) {
-	.app-frame:has(.chats-split) {
-		min-height: 100dvh;
-	}
-
 	.page-content:has(.chats-split) {
 		padding-bottom: 44px;
 	}
@@ -3075,28 +3090,6 @@ input::placeholder {
 
 	.screen-stack {
 		gap: 22px;
-	}
-
-	.feed-toolbar {
-		display: grid;
-		grid-template-columns: 1fr auto;
-	}
-
-	.search-field {
-		grid-column: 1 / -1;
-	}
-
-	.feed-course-picker {
-		width: 100%;
-		flex-basis: auto;
-	}
-
-	.segmented-control {
-		justify-self: end;
-	}
-
-	.segment {
-		padding: 0 8px;
 	}
 
 	.feed-summary span:last-child {
