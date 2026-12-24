@@ -4,7 +4,7 @@
 
 ## Why
 
-A student stuck at night shouldn't have to wait until morning. Afterly helps them make progress before the next day.
+A student stuck at night shouldn't have to wait until morning. Afterly helps them make progress before the next day breaks.
 
 ## How it works
 
