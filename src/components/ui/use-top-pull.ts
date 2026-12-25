@@ -2,6 +2,8 @@ import { useEffect, type RefObject } from "react";
 
 /** The biggest gap a pull can open above the page, in pixels. Only a hard swipe gets close to it. */
 const MAX_GAP = 32;
+/** How fast a swipe must get before the page moves at all, in pixels per scroll event. Gentle swipes stay below it. */
+const HARD_SPEED = 60;
 /** How far to swipe to open most of the gap: higher feels heavier. */
 const RESISTANCE = 130;
 /** How quickly the page follows a pull, and how quickly it glides back: lower is softer. */
@@ -13,8 +15,8 @@ const SWIPE_END = 90;
 const SCROLL_BOXES = "textarea, .course-picker-options, .conversation-messages, .chats-list, .feedback-message";
 
 /**
- * Pulling the page down while its scrolling pane is at the very top opens a gap that closes on release. Nothing moves at
- * the bottom, or when a scroll merely arrives at the top. Browsers don't let a site set the size of
+ * A hard swipe down while the page's scrolling pane is at the very top opens a gap that closes on release. Nothing moves on
+ * a gentle swipe, at the bottom, or when a scroll merely arrives at the top. Browsers don't let a site set the size of
  * their own bounce, so trackpads get this one (globals.css turns theirs off); phones keep the
  * browser's, limited to the top.
  */
@@ -95,7 +97,8 @@ export function useTopPull(paneRef: RefObject<HTMLElement | null>) {
 
       const speed = -event.deltaY;
       // A clear speed-up while the last swipe still glides is a new swipe.
-      if (!swiping || (!pulling && speed > lowest * 2 + 10)) startSwipe(event);
+      // Its first event never moves the page, so one notch of a mouse wheel doesn't either.
+      if (!swiping || (!pulling && speed > lowest * 2 + 10)) return startSwipe(event);
       lowest = pulling ? speed : Math.max(Math.min(lowest, speed), 0);
       if (!pulling) return;
 
@@ -103,6 +106,7 @@ export function useTopPull(paneRef: RefObject<HTMLElement | null>) {
       // Slowing right down means the fingers let go and the trackpad is gliding. Waiting for a
       // third of the top speed keeps the gap open long enough to see after a hard swipe.
       if (speed <= 0 || speed < peak / 3) return release();
+      if (peak < HARD_SPEED) return;
       pulled += speed;
       moveTo(MAX_GAP * (1 - Math.exp(-pulled / RESISTANCE)));
     }
