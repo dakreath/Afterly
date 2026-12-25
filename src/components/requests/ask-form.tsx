@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { ArrowLeft, Paperclip, X } from "lucide-react";
 import { useDemo } from "@/components/demo-provider";
@@ -18,9 +18,7 @@ import type { ImageAttachment } from "@/lib/types";
 export function AskForm() {
   const router = useRouter();
   const { state, addRequest } = useDemo();
-  // "Ask for help" on Students opens Ask with that course already chosen (?course=…).
-  const courseFromLink = useSearchParams().get("course");
-  const [courseId, setCourseId] = useState(() => state.courses.find((course) => course.id === courseFromLink)?.id ?? "");
+  const [courseId, setCourseId] = useState("");
   const [question, setQuestion] = useState("");
   const [attachment, setAttachment] = useState<ImageAttachment | null>(null);
   const [error, setError] = useState("");

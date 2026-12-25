@@ -8,6 +8,7 @@ import { displayName } from "@/lib/names";
 import { Avatar } from "@/components/ui/avatar";
 import { formatListTime } from "@/lib/format";
 import { replyCount } from "@/lib/replies";
+import { Button } from "@/components/ui/button";
 import { CoursePicker } from "@/components/ui/course-picker";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useUrlFilters } from "@/components/ui/use-url-filters";
@@ -46,7 +47,7 @@ export function RequestFeed() {
   const openCount = state.requests.filter((request) => request.status === "open").length;
 
   return (
-    <div className="screen-stack">
+    <div className="screen-stack narrow-feed">
       <section className="page-heading">
         <div>
           <p className="eyebrow">Peer course help</p>
@@ -89,7 +90,7 @@ export function RequestFeed() {
         </div>
 
         {visibleRequests.length ? (
-          <section className="card-grid" aria-label="Course help requests">
+          <section className="surface-list" aria-label="Course help requests">
           {visibleRequests.map((request, index) => {
             const course = state.courses.find((item) => item.id === request.courseId);
             const author = state.students.find((student) => student.id === request.authorId);
@@ -131,10 +132,10 @@ export function RequestFeed() {
             <p>
               {filtered
                 ? "Try another course or search, or post a question of your own."
-                : "Be the first to ask. Classmates will see your question here."}
+                : "Be the first to ask. Other students will see your question here."}
             </p>
             {filtered ? (
-              <button className="text-link" onClick={clearFilters} type="button">Clear filters</button>
+              <Button onClick={clearFilters} type="button" variant="secondary">Reset filters</Button>
             ) : (
               <Link className="text-link" href="/ask">Ask for help</Link>
             )}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { Bell, GraduationCap, HeartHandshake, Megaphone, MessageCircle, MessagesSquare, PanelLeftClose, PanelLeftOpen, Plus } from "lucide-react";
+import { Bell, HeartHandshake, Megaphone, MessageCircle, MessagesSquare, PanelLeftClose, PanelLeftOpen, Plus } from "lucide-react";
 import { useDemo } from "@/components/demo-provider";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,6 @@ import type { ReactNode } from "react";
 const navigation = [
   { href: "/", label: "Requests", icon: MessagesSquare },
   { href: "/ask", label: "Ask for help", icon: Plus },
-  { href: "/students", label: "Students", icon: GraduationCap },
   { href: "/chats", label: "My chats", icon: MessageCircle },
   { href: "/notifications", label: "Notifications", icon: Bell },
   { href: "/contributions", label: "Contributions", icon: HeartHandshake },
@@ -112,7 +111,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
           </Button>
           <nav aria-label="Breadcrumb" className="topbar-context">
             <span className="context-dot" />
-            <span>Peer course help</span>
+            <span className="topbar-app">Peer course help</span>
             {pageName(pathname) ? (
               <>
                 <span aria-hidden="true">/</span>
@@ -129,15 +128,6 @@ function AppShellContent({ children }: { children: ReactNode }) {
             >
               <Megaphone size={19} strokeWidth={1.8} />
             </Link>
-            {/* Phones only: Students has no room in the bottom bar. */}
-            <Link
-              aria-current={pathname === "/students" ? "page" : undefined}
-              aria-label="Students"
-              className="topbar-notifications topbar-feedback"
-              href="/students"
-            >
-              <GraduationCap size={19} strokeWidth={1.8} />
-            </Link>
             <Link className="topbar-profile" href="/profile" aria-label="Your profile">
               <Avatar name={displayName(currentUser)} photo={currentUser.photo} size="small" />
             </Link>
@@ -150,7 +140,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
       </div>
 
       <nav className="mobile-nav" aria-label="Mobile navigation">
-        {navigation.filter(({ href }) => href !== "/students").map(({ href, label, icon: Icon }) => {
+        {navigation.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" || pathname.startsWith("/requests/") : pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link

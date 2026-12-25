@@ -36,12 +36,11 @@ function squarePhoto(dataUrl: string): Promise<string> {
 
 /** Your profile: photo, full name, nickname, and how your name appears to classmates. */
 export function ProfileForm() {
-  const { state, currentUser, updateProfile } = useDemo();
+  const { currentUser, updateProfile } = useDemo();
   const [name, setName] = useState(currentUser.name);
   const [nickname, setNickname] = useState(currentUser.nickname ?? "");
   const [showNameAs, setShowNameAs] = useState<NameDisplay>(currentUser.showNameAs ?? "full");
   const [photo, setPhoto] = useState(currentUser.photo);
-  const [helpCourseIds, setHelpCourseIds] = useState(currentUser.helpCourseIds ?? []);
   const [photoError, setPhotoError] = useState("");
   const [saved, setSaved] = useState(false);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -51,7 +50,7 @@ export function ProfileForm() {
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim() || (showNameAs === "nickname" && !nickname.trim())) return;
-    updateProfile({ name, nickname, showNameAs, photo, helpCourseIds });
+    updateProfile({ name, nickname, showNameAs, photo });
     setSaved(true);
   }
 
@@ -85,7 +84,7 @@ export function ProfileForm() {
         <div className="profile-preview">
           <Avatar name={shownAs} photo={photo} size="large" />
           <span>
-            <span className="profile-preview-label">Classmates see you as</span>
+            <span className="profile-preview-label">Other students see you as</span>
             <strong>{shownAs}</strong>
           </span>
         </div>
@@ -134,28 +133,6 @@ export function ProfileForm() {
             );
           })}
         </fieldset>
-
-        {/* Opting in lists you on Students under these courses, unless you show as Anonymous. */}
-        <fieldset className="profile-choices">
-          <legend className="form-label">Courses I can help with (optional)</legend>
-          {state.courses.map((course) => {
-            const checked = helpCourseIds.includes(course.id);
-            return (
-              <label className={`profile-choice${checked ? " is-selected" : ""}`} key={course.id}>
-                <input
-                  checked={checked}
-                  onChange={() => setHelpCourseIds(checked ? helpCourseIds.filter((id) => id !== course.id) : [...helpCourseIds, course.id])}
-                  type="checkbox"
-                />
-                <span>{course.code}</span>
-                <span className="profile-choice-example">{course.title}</span>
-              </label>
-            );
-          })}
-        </fieldset>
-        <p className="composer-hint">
-          {showNameAs === "anonymous" ? "You are not listed on Students while you show as Anonymous." : "Students lists you under these courses, so classmates know who can help."}
-        </p>
 
         <div className="profile-actions">
           <span aria-live="polite" className="composer-hint">{saved ? <><Check size={13} /> Saved</> : null}</span>

@@ -22,7 +22,7 @@ interface DemoContextValue {
   state: DemoState;
   currentUser: Student;
   unreadCount: number;
-  updateProfile: (profile: Pick<Student, "name" | "nickname" | "showNameAs" | "photo" | "helpCourseIds">) => void;
+  updateProfile: (profile: Pick<Student, "name" | "nickname" | "showNameAs" | "photo">) => void;
   addRequest: (courseId: string, question: string, attachment?: ImageAttachment) => string;
   addReply: (requestId: string, body: string, parentId?: string, image?: ImageAttachment) => void;
   startPrivateChat: (requestId: string, helperId: string) => boolean;
@@ -87,15 +87,15 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     (notification) => notification.recipientId === currentUser.id && !notification.read,
   ).length;
 
-  /** Your own profile: full name, nickname, how your name appears, and the courses you can help with. */
-  function updateProfile(profile: Pick<Student, "name" | "nickname" | "showNameAs" | "photo" | "helpCourseIds">) {
+  /** Your own profile: full name, nickname, photo, and how your name appears. */
+  function updateProfile(profile: Pick<Student, "name" | "nickname" | "showNameAs" | "photo">) {
     const name = profile.name.trim();
     if (!name) return;
     setState((previous) => ({
       ...previous,
       students: previous.students.map((student) =>
         student.id === currentUser.id
-          ? { ...student, name, nickname: profile.nickname?.trim() || undefined, showNameAs: profile.showNameAs, photo: profile.photo, helpCourseIds: profile.helpCourseIds }
+          ? { ...student, name, nickname: profile.nickname?.trim() || undefined, showNameAs: profile.showNameAs, photo: profile.photo }
           : student,
       ),
     }));

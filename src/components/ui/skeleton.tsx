@@ -5,10 +5,24 @@ function Block({ height, width = "100%" }: { height: number; width?: CSSProperti
   return <span className="skeleton" style={{ height, width }} />;
 }
 
+/** One row of a list: the round avatar, then the name, text and course lines. */
+function RowSkeleton() {
+  return (
+    <div className="surface-row">
+      <span className="skeleton avatar" />
+      <div className="surface-row-copy">
+        <Block height={16} width="55%" />
+        <Block height={14} width="85%" />
+        <Block height={23} width="65%" />
+      </div>
+    </div>
+  );
+}
+
 /** A page with a heading and a list. */
 export function PageSkeleton() {
   return (
-    <div className="screen-stack" role="status">
+    <div className="screen-stack narrow-feed" role="status">
       <span className="sr-only">Loading…</span>
       <div className="skeleton-stack">
         <Block height={12} width={120} />
@@ -16,8 +30,8 @@ export function PageSkeleton() {
         <Block height={16} width="min(320px, 100%)" />
       </div>
       <Block height={41} />
-      <div className="card-grid">
-        {[0, 1, 2].map((item) => <Block height={124} key={item} />)}
+      <div className="surface-list">
+        {[0, 1, 2, 3, 4, 5].map((item) => <RowSkeleton key={item} />)}
       </div>
     </div>
   );

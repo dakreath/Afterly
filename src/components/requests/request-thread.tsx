@@ -409,7 +409,7 @@ export function RequestThread({ requestId }: { requestId: string }) {
               <MessageSquareText size={18} />
               <span>
                 {isAuthor
-                  ? "Classmates can see your question. Replies will show up here."
+                  ? "Other students can see your question. Replies will show up here."
                   : request.status === "open"
                     ? "No replies yet. Be the first to help."
                     : "No replies yet."}

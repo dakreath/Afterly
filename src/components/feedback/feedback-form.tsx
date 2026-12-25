@@ -67,7 +67,7 @@ export function FeedbackForm() {
             <div className="feedback-message-frame relative rounded-[24px] bg-[#28312f] px-5 py-4 sm:px-7 sm:py-6">
               <label className="sr-only" htmlFor="feedback-text">Feedback message</label>
             <Textarea
-              className="feedback-message w-full resize-none text-[17px] leading-relaxed placeholder:text-[#9a9ab0]"
+              className="feedback-message w-full resize-none placeholder:text-[#9a9ab0]"
               id="feedback-text"
               maxLength={1000}
               onChange={(event) => {
@@ -84,7 +84,7 @@ export function FeedbackForm() {
             />
             </div>
             <div className="grid gap-3">
-              <div className="flex items-center justify-between gap-4 px-1 text-[12px] text-[var(--muted)]">
+              <div className="flex items-center justify-between gap-4 px-1 text-[length:var(--fs-small)] text-[var(--muted)]">
                 <span aria-live="polite">{soundNote || "Demo · not sent anywhere yet"}</span>
                 <span className="flex items-center gap-3">
                   {feedback.length}/1000

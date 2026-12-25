@@ -10,11 +10,11 @@ const numberFormat = new Intl.NumberFormat("en-CA");
 
 function getEncouragement(total: number) {
   // Zero is a beginning, not a score: warm and looking ahead.
-  if (total === 0) return "Every helper starts here. Your first reply could be exactly what a classmate needs.";
+  if (total === 0) return "Every helper starts here. Your first reply could be exactly what another student needs.";
   if (total === 1) return "That's a great start. Your help is already making a difference.";
-  if (total < 5) return "Your replies are helping more classmates move forward.";
+  if (total < 5) return "Your replies are helping more students move forward.";
   if (total < 10) return "Your steady help is making a real difference.";
-  return "Your generosity is helping classmates keep moving.";
+  return "Your generosity is helping students keep moving.";
 }
 
 /** Counts up to the target with an ease-out, starting from the last shown value. */

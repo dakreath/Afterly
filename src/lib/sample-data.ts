@@ -4,15 +4,9 @@ export const initialDemoState: DemoState = {
   currentUserId: "maya",
   students: [
     { id: "maya", name: "Maya Chen", email: "maya@example.com" },
-    { id: "lina", name: "Lina Roy", email: "lina@example.com", helpCourseIds: ["comp-250", "phys-131"] },
-    { id: "noah", name: "Noah Patel", email: "noah@example.com", helpCourseIds: ["math-140", "comp-250"] },
-    { id: "sam", name: "Sam Okafor", email: "sam@example.com", helpCourseIds: ["chem-110"] },
-    { id: "amara", name: "Amara Diallo", email: "amara@example.com", helpCourseIds: ["math-140", "phys-131"] },
-    { id: "jonah", name: "Jonah Mercer", email: "jonah@example.com", helpCourseIds: ["comp-250"] },
-    { id: "priya", name: "Priya Raman", email: "priya@example.com", helpCourseIds: ["econ-208", "math-140"] },
-    { id: "theo", name: "Théo Martin", email: "theo@example.com", helpCourseIds: ["econ-208"] },
-    // Anonymous students never appear on Students, even when they offer to help.
-    { id: "sofia", name: "Sofia Alvarez", email: "sofia@example.com", showNameAs: "anonymous", helpCourseIds: ["chem-110"] },
+    { id: "lina", name: "Lina Roy", email: "lina@example.com" },
+    { id: "noah", name: "Noah Patel", email: "noah@example.com" },
+    { id: "sam", name: "Sam Okafor", email: "sam@example.com" },
   ],
   courses: [
     { id: "comp-250", code: "COMP 250", title: "Intro to Computer Science" },

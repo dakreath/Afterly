@@ -15,8 +15,6 @@ export interface Student {
   showNameAs?: NameDisplay;
   /** Profile photo as a data URL (demo only; hidden while the student is anonymous). */
   photo?: string;
-  /** Courses the student offered to help with; they appear on Students while this has any. */
-  helpCourseIds?: string[];
 }
 
 export interface Course {
