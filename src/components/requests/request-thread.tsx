@@ -31,7 +31,7 @@ const replyEmojis = ["❤️", "🙏", "🤝"];
 export function RequestThread({ requestId }: { requestId: string }) {
   const router = useRouter();
   const { state, currentUser, addReply, reactToReply, editReply, deleteReply, startPrivateChat, resolveRequest, acceptReply } = useDemo();
-  const { handleSoundKeys, sendSound, soundNote, typingSound } = useTypingSounds();
+  const { handleBoxKeys, sendSound, soundNote, typingSound } = useTypingSounds();
   const [reply, setReply] = useState("");
   const [replyImage, setReplyImage] = useState<ImageAttachment | null>(null);
   const [replyImageError, setReplyImageError] = useState("");
@@ -62,13 +62,12 @@ export function RequestThread({ requestId }: { requestId: string }) {
     event.preventDefault();
     if (reply.trim().length < 2) return;
     sendSound();
-    // The new reply appears above the reply box: scroll by the same amount so the box stays where it is on screen.
-    const box = event.currentTarget;
-    const topBefore = box.getBoundingClientRect().top;
+    // The new reply appears just above the reply box: go to the end, so it shows and the box stays in place.
+    const pane = event.currentTarget.closest("main");
     addReply(requestId, reply, undefined, replyImage ?? undefined);
     setReply("");
     setReplyImage(null);
-    requestAnimationFrame(() => window.scrollBy({ top: box.getBoundingClientRect().top - topBefore, behavior: "instant" }));
+    requestAnimationFrame(() => pane?.scrollTo({ top: pane.scrollHeight, behavior: "instant" }));
   }
 
   async function pickReplyImage(event: ChangeEvent<HTMLInputElement>) {
@@ -169,7 +168,7 @@ export function RequestThread({ requestId }: { requestId: string }) {
                   event.target.setSelectionRange(event.target.value.length, event.target.value.length);
                 }}
                 onKeyDown={(event) => {
-                  if (handleSoundKeys(event)) return;
+                  if (handleBoxKeys(event)) return;
                   if (event.key === "Escape") {
                     event.preventDefault();
                     setEditingId(null);
@@ -308,7 +307,7 @@ export function RequestThread({ requestId }: { requestId: string }) {
                         event.target.style.height = `${event.target.scrollHeight}px`;
                       }}
                       onKeyDown={(event) => {
-                        if (handleSoundKeys(event)) return;
+                        if (handleBoxKeys(event)) return;
                         if (event.key === "Escape") {
                           event.preventDefault();
                           setReplyingTo(null);
@@ -427,7 +426,7 @@ export function RequestThread({ requestId }: { requestId: string }) {
               maxLength={1000}
               onChange={(event) => setReply(event.target.value)}
               onKeyDown={(event) => {
-                if (!handleSoundKeys(event)) typingSound(event);
+                if (!handleBoxKeys(event)) typingSound(event);
               }}
               placeholder="Share a helpful explanation…"
               required

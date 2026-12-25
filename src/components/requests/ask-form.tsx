@@ -25,7 +25,7 @@ export function AskForm() {
   const [attachment, setAttachment] = useState<ImageAttachment | null>(null);
   const [error, setError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { handleSoundKeys, sendSound, soundNote, typingSound } = useTypingSounds();
+  const { handleBoxKeys, sendSound, soundNote, typingSound } = useTypingSounds();
 
   function selectImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -70,7 +70,7 @@ export function AskForm() {
           maxLength={1200}
           onChange={(event) => setQuestion(event.target.value)}
           onKeyDown={(event) => {
-            if (!handleSoundKeys(event)) typingSound(event);
+            if (!handleBoxKeys(event)) typingSound(event);
           }}
           placeholder="Type your question…"
           required

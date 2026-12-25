@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useState, type CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { ChevronRight, GraduationCap, Search } from "lucide-react";
 import { useDemo } from "@/components/demo-provider";
 import { anonymousName, displayName } from "@/lib/names";
 import { Avatar } from "@/components/ui/avatar";
 import { CoursePicker } from "@/components/ui/course-picker";
+import { useUrlFilters } from "@/components/ui/use-url-filters";
+
+const defaultFilters = { course: "all" };
 
 /**
  * Students who offered to help with a course, found by name or course. Asking one of them
@@ -15,8 +18,8 @@ import { CoursePicker } from "@/components/ui/course-picker";
  */
 export function StudentList() {
   const { state, currentUser } = useDemo();
-  const [query, setQuery] = useState("");
-  const [courseId, setCourseId] = useState("all");
+  const { filters, query, setQuery, setFilters, clearFilters } = useUrlFilters(defaultFilters);
+  const courseId = state.courses.some((course) => course.id === filters.course) ? filters.course : "all";
   const normalizedQuery = query.trim().toLowerCase();
 
   const helpers = state.students
@@ -55,7 +58,7 @@ export function StudentList() {
             className="feed-course-picker"
             courses={state.courses}
             includeAll
-            onValueChange={setCourseId}
+            onValueChange={(course) => setFilters({ course })}
             placeholder="All courses"
             value={courseId}
           />
@@ -67,7 +70,7 @@ export function StudentList() {
         </div>
 
         {helpers.length ? (
-          <section className="surface-list student-list" aria-label="Students who can help">
+          <section className="card-grid" aria-label="Students who can help">
             {helpers.map(({ student, name, courses }, index) => {
               // The whole row asks for help: Ask opens with the filtered course, or their first one.
               const askCourse = courses.find((course) => course.id === courseId) ?? courses[0];
@@ -104,7 +107,7 @@ export function StudentList() {
             <h2>{filtered ? "No students match" : "No one has offered to help yet"}</h2>
             <p>{filtered ? "Try another name or course." : "Offer your own courses on Profile."}</p>
             {filtered ? (
-              <button className="text-link" onClick={() => { setQuery(""); setCourseId("all"); }} type="button">Clear filters</button>
+              <button className="text-link" onClick={clearFilters} type="button">Clear filters</button>
             ) : (
               <Link className="text-link" href="/profile">Go to Profile</Link>
             )}

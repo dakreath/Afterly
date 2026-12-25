@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { RequestThread } from "@/components/requests/request-thread";
+import { ThreadSkeleton } from "@/components/ui/skeleton";
 
 async function RequestPageContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -8,7 +9,7 @@ async function RequestPageContent({ params }: { params: Promise<{ id: string }> 
 
 export default function RequestPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<div className="route-loading">Opening request…</div>}>
+    <Suspense fallback={<ThreadSkeleton />}>
       <RequestPageContent params={params} />
     </Suspense>
   );

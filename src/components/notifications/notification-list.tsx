@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { Bell, CheckCheck } from "lucide-react";
 import { useDemo } from "@/components/demo-provider";
 import { displayName } from "@/lib/names";
@@ -9,6 +9,14 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { formatListTime } from "@/lib/format";
 import type { DemoNotification } from "@/lib/types";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { useUrlFilters } from "@/components/ui/use-url-filters";
+
+const defaultFilters = { show: "all" };
+const showOptions = [
+  { value: "all", label: "All" },
+  { value: "unread", label: "Unread" },
+] as const;
 
 /**
  * Back-to-back messages from one person in one chat become a single row ("Sent you 3 new
@@ -29,7 +37,8 @@ function groupNotifications(notifications: DemoNotification[]) {
 
 export function NotificationList() {
   const { state, currentUser, unreadCount, markNotificationsRead } = useDemo();
-  const [show, setShow] = useState<"all" | "unread">("all");
+  const { filters, setFilters } = useUrlFilters(defaultFilters);
+  const show = filters.show === "unread" ? "unread" : "all";
   const notifications = state.notifications
     .filter((item) => item.recipientId === currentUser.id && (show === "all" || !item.read))
     .sort((left, right) => right.createdAt.localeCompare(left.createdAt));
@@ -46,19 +55,7 @@ export function NotificationList() {
           </p>
         </div>
         <div className="notifications-actions">
-          <div className="segmented-control" aria-label="Show notifications">
-            {(["all", "unread"] as const).map((value) => (
-              <button
-                aria-pressed={show === value}
-                className={show === value ? "segment is-selected" : "segment"}
-                key={value}
-                onClick={() => setShow(value)}
-                type="button"
-              >
-                {value === "all" ? "All" : "Unread"}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl label="Show notifications" onChange={(next) => setFilters({ show: next })} options={showOptions} value={show} />
           <Button disabled={!unreadCount} onClick={() => markNotificationsRead()} type="button" variant="quiet">
             <CheckCheck size={15} /> Mark all as read
           </Button>

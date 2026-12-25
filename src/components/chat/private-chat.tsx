@@ -155,7 +155,7 @@ export function ChatsPlaceholder() {
 export function PrivateChat({ requestId }: { requestId: string }) {
     const { state, currentUser, sendChatMessage, sendVoiceNote, reactToMessage, editChatMessage, deleteChatMessage } = useDemo();
   const [body, setBody] = useState("");
-  const { handleSoundKeys, sendSound, soundNote, typingSound } = useTypingSounds();
+  const { handleBoxKeys, sendSound, soundNote, typingSound } = useTypingSounds();
     const [isRecording, setIsRecording] = useState(false);
     const [recordingSeconds, setRecordingSeconds] = useState(0);
     const [composerError, setComposerError] = useState("");
@@ -469,7 +469,7 @@ export function PrivateChat({ requestId }: { requestId: string }) {
                   maxLength={1000}
                   onChange={(event) => setBody(event.target.value)}
                   onKeyDown={(event) => {
-                    if (handleSoundKeys(event)) return;
+                    if (handleBoxKeys(event)) return;
                     if (event.key === "Escape" && editing) {
                       event.preventDefault();
                       stopEditing();

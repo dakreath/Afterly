@@ -20,7 +20,6 @@ import type {
 
 interface DemoContextValue {
   state: DemoState;
-  ready: boolean;
   currentUser: Student;
   unreadCount: number;
   updateProfile: (profile: Pick<Student, "name" | "nickname" | "showNameAs" | "photo" | "helpCourseIds">) => void;
@@ -81,7 +80,6 @@ const demoAnswerDelay = 4000;
 
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<DemoState>(initialDemoState);
-  const ready = true;
 
   const currentUser =
     state.students.find((student) => student.id === state.currentUserId) ?? state.students[0];
@@ -433,7 +431,6 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 
   const value: DemoContextValue = {
     state,
-    ready,
     currentUser,
     unreadCount,
     updateProfile,

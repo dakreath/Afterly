@@ -17,7 +17,7 @@ export function FeedbackForm() {
   const [feedback, setFeedback] = useState("");
   const [mood, setMood] = useState<number | null>(null);
   const [sent, setSent] = useState(false);
-  const { handleSoundKeys, sendSound, soundNote, typingSound } = useTypingSounds();
+  const { handleBoxKeys, sendSound, soundNote, typingSound } = useTypingSounds();
   const ready = mood !== null || feedback.trim().length >= 4;
 
   function submitFeedback(event: FormEvent<HTMLFormElement>) {
@@ -77,7 +77,7 @@ export function FeedbackForm() {
                 textarea.style.height = `${Math.min(textarea.scrollHeight, 320)}px`;
               }}
               onKeyDown={(event) => {
-                if (!handleSoundKeys(event)) typingSound(event);
+                if (!handleBoxKeys(event)) typingSound(event);
               }}
               placeholder="Drop your message here"
               value={feedback}

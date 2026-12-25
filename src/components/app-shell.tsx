@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useRef } from "react";
-import { Bell, GraduationCap, HeartHandshake, Megaphone, MessageCircle, MessagesSquare, Plus } from "lucide-react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { Bell, GraduationCap, HeartHandshake, Megaphone, MessageCircle, MessagesSquare, PanelLeftClose, PanelLeftOpen, Plus } from "lucide-react";
 import { useDemo } from "@/components/demo-provider";
 import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { displayName } from "@/lib/names";
-import { useEdgeBounce } from "@/components/ui/use-edge-bounce";
+import { PageSkeleton } from "@/components/ui/skeleton";
+import { usePaneScroll } from "@/components/ui/use-pane-scroll";
+import { useTopPull } from "@/components/ui/use-top-pull";
 import { playIncomingSound } from "@/components/ui/use-typing-sounds";
 import type { ReactNode } from "react";
 
@@ -30,28 +33,24 @@ function pageName(pathname: string) {
 
 function AppShellContent({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { currentUser, unreadCount, ready } = useDemo();
-  useEdgeBounce();
+  const { currentUser, unreadCount } = useDemo();
+  // Tablets only: the sidebar can shrink to a strip of icons to give the page more room.
+  const [collapsed, setCollapsed] = useState(false);
+  const toggleLabel = collapsed ? "Show the menu names" : "Shrink the menu";
   // A soft water-drop sound when a new notification comes in (not on page load or account switch).
   const seenRef = useRef<{ userId: string; count: number } | null>(null);
   useEffect(() => {
-    if (!ready) return;
     const seen = seenRef.current;
     seenRef.current = { userId: currentUser.id, count: unreadCount };
     if (seen?.userId === currentUser.id && unreadCount > seen.count) playIncomingSound();
-  }, [ready, currentUser.id, unreadCount]);
+  }, [currentUser.id, unreadCount]);
 
-  if (!ready) {
-    return (
-      <div className="boot-screen" aria-label="Loading Afterly">
-        <span className="brand-mark">A</span>
-        <span>Loading Afterly</span>
-      </div>
-    );
-  }
+  const paneRef = useRef<HTMLElement>(null);
+  useTopPull(paneRef);
+  usePaneScroll(paneRef, pathname);
 
   return (
-    <div className="app-frame">
+    <div className={`app-frame${collapsed ? " is-menu-collapsed" : ""}`}>
       <aside className="sidebar">
         <Link className="brand-lockup" href="/" aria-label="Afterly Requests">
           <span className="brand-mark">A</span>
@@ -66,6 +65,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
                 className={`nav-link${active ? " is-active" : ""}`}
                 href={href}
                 key={href}
+                title={collapsed ? label : undefined}
               >
                 <Icon size={18} strokeWidth={1.8} />
                 <span>{label}</span>
@@ -80,6 +80,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
           aria-current={pathname === "/feedback" ? "page" : undefined}
           className={`nav-link sidebar-feedback${pathname === "/feedback" ? " is-active" : ""}`}
           href="/feedback"
+          title={collapsed ? "Send feedback" : undefined}
         >
           <Megaphone size={18} strokeWidth={1.8} />
           <span>Send feedback</span>
@@ -97,6 +98,18 @@ function AppShellContent({ children }: { children: ReactNode }) {
 
       <div className="app-main">
         <header className="topbar">
+          <Button
+            aria-expanded={!collapsed}
+            aria-label={toggleLabel}
+            className="sidebar-toggle"
+            compact
+            onClick={() => setCollapsed(!collapsed)}
+            title={toggleLabel}
+            type="button"
+            variant="quiet"
+          >
+            {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+          </Button>
           <nav aria-label="Breadcrumb" className="topbar-context">
             <span className="context-dot" />
             <span>Peer course help</span>
@@ -130,8 +143,9 @@ function AppShellContent({ children }: { children: ReactNode }) {
             </Link>
           </div>
         </header>
-        <main className="page-content">
-          {children}
+        {/* Only this part scrolls. The menu, top bar and phone bottom bar never move with it. */}
+        <main className="page-content" ref={paneRef} tabIndex={-1}>
+          <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
         </main>
       </div>
 
@@ -159,9 +173,23 @@ function AppShellContent({ children }: { children: ReactNode }) {
   );
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+/** The empty frame shown for the moment before the menu is ready. */
+function ShellSkeleton() {
   return (
-    <Suspense fallback={<div className="boot-screen">Loading Afterly</div>}>
+    <div className="app-frame">
+      <div className="sidebar" />
+      <div className="app-main">
+        <div className="topbar" />
+        <div className="page-content"><PageSkeleton /></div>
+      </div>
+    </div>
+  );
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+
+  return (
+    <Suspense fallback={<ShellSkeleton />}>
       <AppShellContent>{children}</AppShellContent>
     </Suspense>
   );

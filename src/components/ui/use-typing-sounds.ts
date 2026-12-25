@@ -171,8 +171,13 @@ export function useTypingSounds() {
     }
   }
 
-  /** Handles Alt+T / Alt+S; returns true when the key was a sound switch. */
-  function handleSoundKeys(event: KeyboardEvent<HTMLTextAreaElement>) {
+  /** Keys shared by every writing box: Cmd or Ctrl+Enter sends, Alt+T and Alt+S switch the sounds. Returns true when it handled the key. */
+  function handleBoxKeys(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      event.currentTarget.form?.requestSubmit();
+      return true;
+    }
     if (event.altKey && !event.metaKey && !event.ctrlKey && (event.code === "KeyT" || event.code === "KeyS")) {
       event.preventDefault();
       toggleSound(event.code === "KeyT" ? "typing" : "send");
@@ -191,5 +196,5 @@ export function useTypingSounds() {
     if (sounds.send) playSendSound();
   }
 
-  return { handleSoundKeys, sendSound, soundNote, typingSound };
+  return { handleBoxKeys, sendSound, soundNote, typingSound };
 }

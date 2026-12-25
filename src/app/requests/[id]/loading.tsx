@@ -1,3 +1,5 @@
+import { ThreadSkeleton } from "@/components/ui/skeleton";
+
 export default function LoadingRequest() {
-  return <div className="route-loading">Opening request…</div>;
+  return <ThreadSkeleton />;
 }

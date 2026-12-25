@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, type CSSProperties } from "react";
 import { ArrowUpRight, MessageSquareText, Search } from "lucide-react";
 import { useDemo } from "@/components/demo-provider";
 import { displayName } from "@/lib/names";
@@ -9,12 +9,22 @@ import { Avatar } from "@/components/ui/avatar";
 import { formatListTime } from "@/lib/format";
 import { replyCount } from "@/lib/replies";
 import { CoursePicker } from "@/components/ui/course-picker";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { useUrlFilters } from "@/components/ui/use-url-filters";
+
+const defaultFilters = { course: "all", status: "open" };
+const statusOptions = [
+  { value: "open", label: "Open" },
+  { value: "all", label: "All" },
+  { value: "resolved", label: "Resolved" },
+] as const;
 
 export function RequestFeed() {
   const { state, currentUser } = useDemo();
-  const [query, setQuery] = useState("");
-  const [courseId, setCourseId] = useState("all");
-  const [status, setStatus] = useState<"open" | "all" | "resolved">("open");
+  const { filters, query, setQuery, setFilters, clearFilters } = useUrlFilters(defaultFilters);
+  // An address can be typed by hand, so anything unknown falls back to the default.
+  const courseId = state.courses.some((course) => course.id === filters.course) ? filters.course : "all";
+  const status = statusOptions.find((option) => option.value === filters.status)?.value ?? "open";
 
   const visibleRequests = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -32,12 +42,6 @@ export function RequestFeed() {
   }, [courseId, query, state.courses, state.requests, status]);
 
   const filtered = query.trim() !== "" || courseId !== "all" || status !== "open";
-
-  function clearFilters() {
-    setQuery("");
-    setCourseId("all");
-    setStatus("open");
-  }
 
   const openCount = state.requests.filter((request) => request.status === "open").length;
 
@@ -71,24 +75,12 @@ export function RequestFeed() {
           <CoursePicker
             className="feed-course-picker"
             courses={state.courses}
-            onValueChange={setCourseId}
+            onValueChange={(course) => setFilters({ course })}
             placeholder="All courses"
             includeAll
             value={courseId}
           />
-          <div className="segmented-control" aria-label="Request status">
-            {(["open", "all", "resolved"] as const).map((value) => (
-              <button
-                aria-pressed={status === value}
-                className={status === value ? "segment is-selected" : "segment"}
-                key={value}
-                onClick={() => setStatus(value)}
-                type="button"
-              >
-                {value === "open" ? "Open" : value === "all" ? "All" : "Resolved"}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl label="Request status" onChange={(next) => setFilters({ status: next })} options={statusOptions} value={status} />
         </section>
 
         <div className="feed-summary">
@@ -97,7 +89,7 @@ export function RequestFeed() {
         </div>
 
         {visibleRequests.length ? (
-          <section className="surface-list" aria-label="Course help requests">
+          <section className="card-grid" aria-label="Course help requests">
           {visibleRequests.map((request, index) => {
             const course = state.courses.find((item) => item.id === request.courseId);
             const author = state.students.find((student) => student.id === request.authorId);

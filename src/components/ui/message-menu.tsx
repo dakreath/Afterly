@@ -39,7 +39,7 @@ export function MessageMenu({
           // the button unless it is near the bottom of the window.
           const box = event.currentTarget.getBoundingClientRect();
           const area = event.currentTarget.closest(".conversation-messages");
-          setBelow(area ? box.top - area.getBoundingClientRect().top < 100 : window.innerHeight - box.bottom > 170);
+          setBelow(area ? box.top - area.getBoundingClientRect().top < 100 : (event.currentTarget.closest("main")?.getBoundingClientRect().bottom ?? window.innerHeight) - box.bottom > 170);
           setOpen(true);
         }}
         type="button"
